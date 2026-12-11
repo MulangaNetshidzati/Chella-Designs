@@ -144,7 +144,7 @@ table.dash tbody tr:hover{background:#fffafc}
 .ref-cell{font-family:'Courier New',monospace;font-weight:700;color:var(--pink-deep);font-size:.82rem}
 .cust-cell strong{display:block;font-weight:600}
 .cust-cell small{color:var(--muted);font-size:.72rem}
-.items-cell{min-width:300px}
+.items-cell{min-width:320px}
 .item-line{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed #f3e8ff;font-size:.8rem}
 .item-line:last-child{border-bottom:none}
 .item-line .il-emo{flex:0 0 auto;font-size:1.15rem}
@@ -152,10 +152,10 @@ table.dash tbody tr:hover{background:#fffafc}
 .item-line .il-name{font-weight:600}
 .item-line .il-custom{color:var(--purple-deep);font-size:.74rem;margin-top:3px;display:block}
 .item-line .il-img{display:inline-block;margin-top:6px}
-.item-line .il-img img{height:64px;width:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;transition:.2s}
-.item-line .il-img img:hover{transform:scale(1.06);box-shadow:0 6px 16px rgba(126,34,206,.25)}
-.item-line .il-actions{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
-.il-btn{font-size:.66rem;padding:3px 8px;border-radius:50px;background:#f5f3ff;color:var(--purple-deep);font-weight:700;transition:.2s;display:inline-block;border:none;cursor:pointer}
+.item-line .il-img img{height:72px;width:72px;object-fit:cover;border-radius:10px;border:2px solid var(--line);cursor:zoom-in;transition:.2s}
+.item-line .il-img img:hover{transform:scale(1.06);box-shadow:0 6px 16px rgba(126,34,206,.25);border-color:var(--purple)}
+.item-line .il-actions{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.il-btn{font-size:.66rem;padding:4px 10px;border-radius:50px;background:#f5f3ff;color:var(--purple-deep);font-weight:700;transition:.2s;display:inline-block;border:none;cursor:pointer}
 .il-btn:hover{background:var(--grad-pink);color:#fff}
 .il-btn.dl{background:#e0f7f5;color:var(--teal-deep)}
 .il-btn.dl:hover{background:var(--grad-teal);color:#fff}
@@ -186,7 +186,7 @@ table.dash tbody tr:hover{background:#fffafc}
 .pdash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .pdash-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column}
 .pdash-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.pdash-card .pdc-img{height:130px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#fff0f7,#f5f3ff);overflow:hidden;position:relative}
+.pdash-card .pdc-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#fff0f7,#f5f3ff);overflow:hidden;position:relative}
 .pdash-card .pdc-img img{width:100%;height:100%;object-fit:cover}
 .pdash-card .pdc-img .inactive-tag{position:absolute;top:8px;right:8px;background:#fee2e2;color:#991b1b;font-size:.6rem;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:50px;text-transform:uppercase}
 .pdash-card .pdc-body{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:4px}
@@ -219,11 +219,26 @@ table.dash tbody tr:hover{background:#fffafc}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(236,72,153,.10)}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
+/* IMAGE UPLOAD ZONE */
+.upload-zone{border:2px dashed var(--pink-soft);border-radius:14px;padding:18px;text-align:center;background:#fff7fb;cursor:pointer;transition:.25s;position:relative}
+.upload-zone:hover{border-color:var(--pink);background:#fff0f7}
+.upload-zone.dragover{border-color:var(--pink);background:#ffe4f0}
+.upload-zone .uz-ico{font-size:2rem;margin-bottom:6px}
+.upload-zone .uz-text{font-size:.82rem;color:var(--muted);font-weight:600}
+.upload-zone .uz-hint{font-size:.7rem;color:var(--muted);margin-top:3px;opacity:.8}
+.upload-zone input[type=file]{display:none}
+.upload-preview{margin-top:10px;position:relative;display:inline-block}
+.upload-preview img{max-height:120px;border-radius:10px;border:1px solid var(--line)}
+.upload-preview .remove-img{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:#ef4444;color:#fff;font-weight:700;font-size:.7rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.upload-status{font-size:.72rem;margin-top:6px;color:var(--muted)}
+.upload-status.good{color:#16a34a}
+.upload-status.bad{color:#dc2626}
+
 /* IMAGE LIGHTBOX */
 #lightbox{position:fixed;inset:0;background:rgba(10,8,15,.92);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 #lightbox.show{display:flex}
 #lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#lightbox .lb-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font-size:1.3rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+#lightbox .lb-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font-size:1.3rem;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
 
 /* TOASTS */
 .toast-wrap{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;padding:0 16px}
@@ -309,7 +324,9 @@ table.dash tbody tr:hover{background:#fffafc}
     </div>
     <div class="modal-body">
       <input type="hidden" id="pf-id">
+
       <div class="field"><label>Product Name *</label><input id="pf-name" type="text" placeholder="e.g. Personalised Mug"></div>
+
       <div class="grid-2">
         <div class="field">
           <label>Category *</label>
@@ -325,18 +342,36 @@ table.dash tbody tr:hover{background:#fffafc}
             <option value="T-Shirts"></option>
           </datalist>
         </div>
-        <div class="field"><label>Emoji</label><input id="pf-emoji" type="text" placeholder="📦" maxlength="4"></div>
+        <div class="field"><label>Emoji (fallback)</label><input id="pf-emoji" type="text" placeholder="📦" maxlength="4"></div>
       </div>
+
       <div class="grid-2">
         <div class="field"><label>Price (R) *</label><input id="pf-price" type="number" step="0.01" min="0" placeholder="99.99"></div>
         <div class="field"><label>Old Price (R)</label><input id="pf-old" type="number" step="0.01" min="0" placeholder="optional"></div>
       </div>
+
       <div class="grid-2">
         <div class="field"><label>Discount %</label><input id="pf-discount" type="number" step="1" min="0" max="99" placeholder="0"></div>
         <div class="field"><label>Badge (optional)</label><input id="pf-badge" type="text" placeholder="e.g. Best Seller"></div>
       </div>
-      <div class="field"><label>Image URL (optional)</label><input id="pf-image" type="url" placeholder="https://…"></div>
+
+      <!-- IMAGE UPLOAD -->
+      <div class="field">
+        <label>Product Image</label>
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('pf-image-file').click()">
+          <div class="uz-ico">📷</div>
+          <div class="uz-text">Click to upload or drag & drop</div>
+          <div class="uz-hint">JPG, PNG, WebP · max 5 MB</div>
+          <input type="file" id="pf-image-file" accept="image/*">
+        </div>
+        <div id="upload-preview-wrap" style="margin-top:10px"></div>
+        <div class="upload-status" id="upload-status"></div>
+      </div>
+
+      <div class="field"><label>Or paste image URL (optional)</label><input id="pf-image" type="url" placeholder="https://…"></div>
+
       <div class="field"><label>Description</label><textarea id="pf-desc" rows="2" placeholder="Short product description"></textarea></div>
+
       <div class="field" style="display:flex;align-items:center;gap:9px">
         <input id="pf-active" type="checkbox" checked style="width:auto;transform:scale(1.15)">
         <label for="pf-active" style="margin:0;font-size:.85rem">Visible in shop</label>
@@ -363,12 +398,14 @@ table.dash tbody tr:hover{background:#fffafc}
    ============================================================ */
 const SUPABASE_URL  = 'https://ameievgeatgzqtdhdktq.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtZWlldmdlYXRnenF0ZGhka3RxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMDk2MTQsImV4cCI6MjExMDc4NTYxNH0.1ifjvin1cjPWRDH_qgXwb_CbjGDKzJ0PbXnzBDXHVpM';
+const STORAGE_BUCKET = 'product-images';
 
 let sb = null;
 let ORDERS = [];
 let PRODUCTS = [];
 let currentTab = 'orders';
 let selectedStatusFilter = 'all';
+let uploadedImageUrl = null;  // holds URL after upload
 
 const $ = id => document.getElementById(id);
 const R = n => 'R' + Number(n).toFixed(2);
@@ -568,7 +605,7 @@ function renderTabContent(){
 }
 
 /* ============================================================
-   ORDERS TAB — WITH CUSTOMISATION VIEW + DOWNLOAD + ZOOM
+   ORDERS TAB — customer artwork preview + save
    ============================================================ */
 function renderOrdersTab(){
   const wrap = $('tab-content');
@@ -595,7 +632,7 @@ function renderOrdersTab(){
     <div class="table-wrap"><div class="table-scroll">
       <table class="dash">
         <thead><tr>
-          <th>Reference</th><th>Customer</th><th>Items &amp; Customisation</th>
+          <th>Reference</th><th>Customer</th><th>Items &amp; Artwork</th>
           <th>Total</th><th>Status</th><th>Actions</th>
         </tr></thead>
         <tbody>
@@ -620,11 +657,11 @@ function renderOrdersTab(){
                       ${i.custom_image ? `
                         <div class="il-img">
                           <img src="${i.custom_image}" alt="customer artwork"
-                               onclick="openLightbox('${i.custom_image.replace(/'/g,'%27')}')">
+                               onclick="openLightbox(decodeURIComponent('${encodeURIComponent(i.custom_image)}'))">
                         </div>
                         <div class="il-actions">
-                          <button class="il-btn view" onclick="openLightbox('${i.custom_image.replace(/'/g,'%27')}')">🔍 View</button>
-                          <a class="il-btn dl" href="${i.custom_image}" download="artwork-${esc(o.ref)}-${idx}.png">⬇ Download</a>
+                          <button class="il-btn view" onclick="openLightbox(decodeURIComponent('${encodeURIComponent(i.custom_image)}'))">🔍 View</button>
+                          <a class="il-btn dl" href="${i.custom_image}" download="artwork-${esc(o.ref)}-${idx}.png">⬇ Save image</a>
                         </div>
                       ` : ''}
                     </div>
@@ -663,11 +700,10 @@ async function updateOrderStatus(ref, status){
 }
 
 /* ============================================================
-   LIGHTBOX (view customer artwork full size)
+   LIGHTBOX
    ============================================================ */
 function openLightbox(src){
-  const url = decodeURIComponent(src).replace(/%27/g,"'");
-  $('lightbox-img').src = url;
+  $('lightbox-img').src = src;
   $('lightbox').classList.add('show');
 }
 function closeLightbox(){
@@ -675,7 +711,7 @@ function closeLightbox(){
 }
 
 /* ============================================================
-   PRODUCTS TAB — ADD / EDIT / DELETE
+   PRODUCTS TAB — ADD / EDIT / DELETE + image upload
    ============================================================ */
 function renderProductsTab(){
   const wrap = $('tab-content');
@@ -704,7 +740,7 @@ function renderProductsTab(){
             <div class="pdc-foot">
               <button class="btn-mini" onclick="openProductForm('${esc(p.id)}')">✏️ Edit</button>
               <button class="btn-mini" onclick="toggleProductActive('${esc(p.id)}', ${p.active===false?'true':'false'})">
-                ${p.active===false?'✅ Activate':'🚫 Hide'}
+                ${p.active===false?'✅ Show':'🚫 Hide'}
               </button>
               <button class="btn-mini danger" onclick="deleteProduct('${esc(p.id)}', '${esc(p.name).replace(/'/g,"\\'")}')">🗑 Delete</button>
             </div>
@@ -715,10 +751,12 @@ function renderProductsTab(){
 }
 
 /* ============================================================
-   PRODUCT FORM (add / edit)
+   PRODUCT FORM
    ============================================================ */
 function openProductForm(id){
   const p = id ? PRODUCTS.find(x => x.id === id) : null;
+  uploadedImageUrl = p?.image_url || null;
+
   $('pm-title').textContent = p ? 'Edit Product' : 'Add Product';
   $('pf-id').value       = p?.id || '';
   $('pf-name').value     = p?.name || '';
@@ -731,17 +769,125 @@ function openProductForm(id){
   $('pf-image').value    = p?.image_url || '';
   $('pf-desc').value     = p?.description || '';
   $('pf-active').checked = p ? p.active !== false : true;
+  $('pf-image-file').value = '';
+  $('upload-status').textContent = '';
+  $('upload-status').className = 'upload-status';
+
+  // Render preview if editing
+  const previewWrap = $('upload-preview-wrap');
+  if (p?.image_url){
+    previewWrap.innerHTML = `
+      <div class="upload-preview">
+        <img src="${p.image_url}" alt="">
+        <button class="remove-img" onclick="clearProductImage()">✕</button>
+      </div>`;
+  } else {
+    previewWrap.innerHTML = '';
+  }
+
   $('product-modal').classList.add('active');
 }
 
 function closeProductModal(){
   $('product-modal').classList.remove('active');
+  uploadedImageUrl = null;
 }
 
+/* ============================================================
+   IMAGE UPLOAD
+   ============================================================ */
+async function uploadProductImage(file){
+  if (!file) return;
+  if (!sb){ toast('Not connected', 'error'); return; }
+
+  // Validate
+  if (!file.type.startsWith('image/')){
+    toast('Please select an image file', 'error'); return;
+  }
+  if (file.size > 5 * 1024 * 1024){
+    toast('Image too large — max 5 MB', 'error'); return;
+  }
+
+  const statusEl = $('upload-status');
+  statusEl.textContent = '⏳ Uploading…';
+  statusEl.className = 'upload-status';
+
+  // Build a unique file path
+  const ext = file.name.split('.').pop().toLowerCase() || 'jpg';
+  const filename = `products/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+
+  const { error: uploadErr } = await sb.storage
+    .from(STORAGE_BUCKET)
+    .upload(filename, file, { upsert: false, contentType: file.type });
+
+  if (uploadErr){
+    console.error(uploadErr);
+    statusEl.textContent = '❌ Upload failed: ' + uploadErr.message;
+    statusEl.className = 'upload-status bad';
+    toast('Upload failed: ' + uploadErr.message, 'error');
+    return;
+  }
+
+  // Get public URL
+  const { data: urlData } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(filename);
+  uploadedImageUrl = urlData.publicUrl;
+
+  // Show preview
+  $('upload-preview-wrap').innerHTML = `
+    <div class="upload-preview">
+      <img src="${uploadedImageUrl}" alt="">
+      <button class="remove-img" onclick="clearProductImage()">✕</button>
+    </div>`;
+
+  statusEl.textContent = '✅ Uploaded';
+  statusEl.className = 'upload-status good';
+  toast('✅ Image uploaded', 'teal');
+}
+
+function clearProductImage(){
+  uploadedImageUrl = null;
+  $('upload-preview-wrap').innerHTML = '';
+  $('pf-image-file').value = '';
+  $('pf-image').value = '';
+  const statusEl = $('upload-status');
+  statusEl.textContent = '';
+  statusEl.className = 'upload-status';
+}
+
+// Drag & drop support
+(function setupDragDrop(){
+  const zone = $('upload-zone');
+  const input = $('pf-image-file');
+  if (!zone || !input) return;
+
+  input.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) uploadProductImage(file);
+  });
+
+  ['dragover','dragenter'].forEach(ev =>
+    zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('dragover'); })
+  );
+  ['dragleave','drop'].forEach(ev =>
+    zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('dragover'); })
+  );
+  zone.addEventListener('drop', e => {
+    const file = e.dataTransfer.files[0];
+    if (file) uploadProductImage(file);
+  });
+})();
+
+/* ============================================================
+   SAVE PRODUCT
+   ============================================================ */
 async function saveProduct(){
   if (!sb) return;
 
   const id = $('pf-id').value;
+
+  // Prefer uploaded image, else URL field
+  const imageUrl = uploadedImageUrl || $('pf-image').value.trim() || null;
+
   const payload = {
     name:        $('pf-name').value.trim(),
     cat:         $('pf-cat').value.trim(),
@@ -750,7 +896,7 @@ async function saveProduct(){
     old_price:   $('pf-old').value ? Number($('pf-old').value) : null,
     discount:    Number($('pf-discount').value) || 0,
     badge:       $('pf-badge').value.trim() || null,
-    image_url:   $('pf-image').value.trim() || null,
+    image_url:   imageUrl,
     description: $('pf-desc').value.trim() || null,
     active:      $('pf-active').checked
   };
@@ -765,10 +911,8 @@ async function saveProduct(){
 
   let error;
   if (id){
-    // UPDATE
     ({ error } = await sb.from('products').update(payload).eq('id', id));
   } else {
-    // INSERT
     ({ error } = await sb.from('products').insert(payload));
   }
 
@@ -788,25 +932,19 @@ async function saveProduct(){
 }
 
 /* ============================================================
-   DELETE PRODUCT
+   DELETE / TOGGLE
    ============================================================ */
 async function deleteProduct(id, name){
   if (!confirm(`Delete "${name}"?\n\nThis cannot be undone.`)) return;
   if (!sb) return;
 
   const { error } = await sb.from('products').delete().eq('id', id);
-  if (error){
-    toast('❌ ' + error.message, 'error');
-    return;
-  }
+  if (error){ toast('❌ ' + error.message, 'error'); return; }
   toast('🗑 Product deleted', 'pink');
   await loadProducts();
   renderTabContent();
 }
 
-/* ============================================================
-   TOGGLE ACTIVE
-   ============================================================ */
 async function toggleProductActive(id, active){
   if (!sb) return;
   const { error } = await sb.from('products').update({ active }).eq('id', id);
@@ -850,19 +988,20 @@ async function toggleProductActive(id, active){
 })();
 
 /* Expose for inline handlers */
-window.doAdminLogin         = doAdminLogin;
-window.logoutAdmin          = logoutAdmin;
-window.refreshAll           = refreshAll;
-window.switchTab            = switchTab;
-window.setOrderFilter       = setOrderFilter;
-window.updateOrderStatus    = updateOrderStatus;
-window.toggleProductActive  = toggleProductActive;
-window.openProductForm      = openProductForm;
-window.closeProductModal    = closeProductModal;
-window.saveProduct          = saveProduct;
-window.deleteProduct        = deleteProduct;
-window.openLightbox         = openLightbox;
-window.closeLightbox        = closeLightbox;
+window.doAdminLogin        = doAdminLogin;
+window.logoutAdmin         = logoutAdmin;
+window.refreshAll          = refreshAll;
+window.switchTab           = switchTab;
+window.setOrderFilter      = setOrderFilter;
+window.updateOrderStatus   = updateOrderStatus;
+window.toggleProductActive = toggleProductActive;
+window.openProductForm     = openProductForm;
+window.closeProductModal   = closeProductModal;
+window.saveProduct         = saveProduct;
+window.deleteProduct       = deleteProduct;
+window.openLightbox        = openLightbox;
+window.closeLightbox       = closeLightbox;
+window.clearProductImage   = clearProductImage;
 </script>
 </body>
 </html>
