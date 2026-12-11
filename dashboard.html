@@ -144,47 +144,62 @@ main.show{display:block}
 .table-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.dash{width:100%;border-collapse:collapse;min-width:960px}
-table.dash th{background:linear-gradient(135deg,#15121c,#3b2a45);color:#fff;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:15px 16px;text-align:left;font-weight:600;white-space:nowrap}
-table.dash td{padding:14px 16px;border-bottom:1px solid var(--line);font-size:.83rem;vertical-align:top}
+table.dash th{background:linear-gradient(135deg,#15121c,#3b2a45);color:#fff;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:15px 16px;text-align:left;font-weight:700}
+table.dash td{padding:14px 16px;border-bottom:1px solid var(--line);font-size:.85rem;vertical-align:top}
+table.dash tr:last-child td{border-bottom:none}
 table.dash tbody tr{transition:.25s}
 table.dash tbody tr:hover{background:#fffafc}
-table.dash tbody tr:last-child td{border-bottom:none}
-table.dash tbody tr.is-new{background:linear-gradient(90deg,#fff7dc,#fffafc);animation:newRow 2.2s ease-out}
-.ref-code{font-family:'Courier New',monospace;font-weight:700;color:var(--pink-deep);font-size:.85rem}
-.cust-name{font-weight:600;color:var(--ink)}
-.cust-sub{font-size:.74rem;color:var(--muted);display:block}
-.item-line{font-size:.78rem;color:#4b5563;padding:2px 0;display:flex;gap:6px;align-items:flex-start}
-.item-line .il-q{color:var(--pink-deep);font-weight:700}
-.act-row{display:flex;gap:7px;flex-wrap:wrap}
-.act{padding:7px 13px;border-radius:50px;font-size:.72rem;font-weight:700;transition:.28s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.act:hover{transform:translateY(-2px)}
-.act-accept{background:#dcfce7;color:#166534}
-.act-accept:hover{background:#16a34a;color:#fff}
-.act-reject{background:#fee2e2;color:#991b1b}
-.act-reject:hover{background:#dc2626;color:#fff}
-.act-next{background:#ede9fe;color:#5b21b6}
-.act-next:hover{background:#7e22ce;color:#fff}
-.act-view{background:#e0f7fa;color:#155e75}
-.act-view:hover{background:#0e7490;color:#fff}
-.status-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:50px;font-size:.74rem;font-weight:700;letter-spacing:.05em}
+.ref-cell{font-family:'Courier New',monospace;font-weight:700;color:var(--pink-deep);font-size:.82rem}
+.cust-cell strong{display:block;font-weight:600}
+.cust-cell small{color:var(--muted);font-size:.72rem}
+.items-cell{min-width:280px}
+.item-line{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed #f3e8ff;font-size:.8rem}
+.item-line:last-child{border-bottom:none}
+.item-line .il-emo{flex:0 0 auto}
+.item-line .il-main{flex:1;min-width:0}
+.item-line .il-name{font-weight:600}
+.item-line .il-custom{color:var(--purple-deep);font-size:.74rem;margin-top:3px;display:block}
+.item-line .il-img{display:inline-block;margin-top:5px}
+.item-line .il-img img{height:44px;border-radius:8px;border:1px solid var(--line)}
+.item-line .il-actions{display:flex;gap:5px;margin-top:5px}
+.il-btn{font-size:.66rem;padding:3px 8px;border-radius:50px;background:#f5f3ff;color:var(--purple-deep);font-weight:700;transition:.2s;display:inline-block}
+.il-btn:hover{background:var(--grad-pink);color:#fff}
+.il-btn.dl{background:#e0f7f5;color:var(--teal-deep)}
+.il-btn.dl:hover{background:var(--grad-teal);color:#fff}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 .sp-pending{background:#fef3c7;color:#92400e}
+.sp-awaiting-payment{background:#fef3c7;color:#92400e}
 .sp-accepted{background:#dbeafe;color:#1e40af}
 .sp-printing{background:#ede9fe;color:#5b21b6}
 .sp-shipped{background:#cffafe;color:#155e75}
 .sp-completed{background:#dcfce7;color:#166534}
 .sp-cancelled{background:#fee2e2;color:#991b1b}
-
-.chart-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-top:24px}
-.chart-card h3{font-size:1.15rem;margin-bottom:22px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.bars{display:flex;align-items:flex-end;gap:14px;height:190px;padding:0 4px;overflow-x:auto}
-.bar-col{flex:1;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
-.bar{width:100%;max-width:56px;border-radius:12px 12px 4px 4px;background:var(--grad-pink);animation:growBar 1s cubic-bezier(.22,1,.36,1) both;position:relative;min-height:6px;transition:.3s}
-.bar:hover{filter:brightness(1.12);transform:scaleY(1.03)}
-.bar .bar-val{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:800;color:var(--pink-deep);white-space:nowrap}
-.bar-lbl{font-size:.68rem;color:var(--muted);font-weight:600;text-align:center;line-height:1.2}
-
+.status-select{padding:7px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:.78rem;font-weight:600;background:#fff;color:var(--ink);cursor:pointer;transition:.25s}
+.status-select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px rgba(236,72,153,.12)}
+.action-row{display:flex;gap:6px;flex-wrap:wrap}
+.btn-mini{padding:6px 12px;border-radius:50px;font-size:.72rem;font-weight:700;transition:.25s;background:#f4f4f5;color:var(--ink)}
+.btn-mini:hover{background:#e9e9ec}
+.btn-mini.pink{background:var(--grad-pink);color:#fff}
+.btn-mini.pink:hover{box-shadow:0 6px 14px rgba(236,72,153,.4)}
+.btn-mini.gold{background:var(--grad-gold);color:#3a2c00}
+.btn-mini.danger{background:#fee2e2;color:#991b1b}
+.btn-mini.danger:hover{background:#ef4444;color:#fff}
 .empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .big{font-size:3rem;display:block;margin-bottom:14px}
 
+/* PRODUCT GRID */
+.pdash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.pdash-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column}
+.pdash-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.pdash-card .pdc-img{height:130px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#fff0f7,#f5f3ff);overflow:hidden}
+.pdash-card .pdc-img img{width:100%;height:100%;object-fit:cover}
+.pdash-card .pdc-body{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:4px}
+.pdash-card .pdc-body h4{font-size:.9rem;font-family:'Poppins';font-weight:600}
+.pdash-card .pdc-body .pdc-cat{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);font-weight:700}
+.pdash-card .pdc-body .pdc-price{font-family:'Playfair Display';font-weight:800;color:var(--pink-deep);margin-top:4px;font-size:1rem}
+.pdash-card .pdc-foot{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}
+
+/* TOASTS */
 .toast-wrap{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;padding:0 16px}
 .toast{background:var(--ink);color:#fff;padding:13px 24px;border-radius:50px;font-size:.85rem;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.28);display:flex;align-items:center;gap:10px;animation:fadeUp .45s cubic-bezier(.34,1.56,.64,1) both;max-width:90vw;text-align:center}
 .toast.pink{background:var(--grad-pink)}
@@ -192,267 +207,108 @@ table.dash tbody tr.is-new{background:linear-gradient(90deg,#fff7dc,#fffafc);ani
 .toast.gold{background:var(--grad-gold);color:#3a2c00}
 .toast.error{background:linear-gradient(135deg,#dc2626,#991b1b)}
 
-.flash-banner{position:fixed;top:88px;left:50%;transform:translateX(-50%);background:var(--grad-gold);color:#3a2c00;padding:13px 26px;border-radius:50px;font-size:.88rem;font-weight:700;box-shadow:0 18px 40px rgba(234,179,8,.45);z-index:950;display:none;align-items:center;gap:10px;animation:fadeUp .5s cubic-bezier(.34,1.56,.64,1) both;max-width:90vw}
-.flash-banner.show{display:flex}
-
-/* Admin product modal */
-.admin-modal-overlay{position:fixed;inset:0;background:rgba(21,18,28,.55);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
-.admin-modal-overlay.active{display:flex}
-.admin-modal-box{background:#fff;border-radius:22px;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.admin-modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#fff0f7,#f5f3ff);position:sticky;top:0;z-index:2}
-.admin-modal-head h3{font-size:1.1rem}
-.admin-modal-close{background:none;font-size:1.3rem;color:var(--muted);width:32px;height:32px;border-radius:50%}
-.admin-modal-close:hover{background:#fff;color:var(--pink-deep)}
-.admin-modal-body{padding:20px 22px}
-.admin-modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;background:#fcfcfd;position:sticky;bottom:0}
-.admin-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.admin-form-group{margin-bottom:12px}
-.admin-form-group label{display:block;font-size:.75rem;font-weight:700;margin-bottom:5px;color:var(--ink)}
-.admin-form-group input,.admin-form-group select,.admin-form-group textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fcfcfd;transition:.3s}
-.admin-form-group input:focus,.admin-form-group select:focus,.admin-form-group textarea:focus{outline:none;border-color:var(--pink);background:#fff;box-shadow:0 0 0 4px rgba(236,72,153,.10)}
-
-@media(max-width:700px){
-  main{padding:20px 14px 50px}
-  .dash-badge{display:none}
-  .stat-card .sc-val{font-size:1.5rem}
-  .admin-form-row{grid-template-columns:1fr}
-  .brand-text .b1{font-size:1.4rem}
-  .logo-img,.logo-fallback{height:44px;width:44px}
+@media(max-width:860px){
   .nav-wrap{padding:10px 14px}
+  .brand-text .b1{font-size:1.4rem}
+  .brand-text .b2{font-size:.5rem}
+  .dash-badge{font-size:.62rem;padding:5px 11px}
+  table.dash{min-width:900px}
+}
+@media(max-width:480px){
+  main{padding:20px 14px 40px}
+  .stat-card .sc-val{font-size:1.4rem}
 }
 </style>
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
-<div id="login-screen">
-  <div class="login-card">
-    <div class="login-logo">🔐</div>
-    <h2>Admin Login</h2>
-    <p class="login-sub">Sign in to access the Chella Designs dashboard</p>
-
-    <div class="login-field">
-      <label>Username or Email</label>
-      <input id="admin-email" type="text" placeholder="chellaadmin" autocomplete="username">
-    </div>
-    <div class="login-field">
-      <label>Password</label>
-      <div style="position:relative">
-        <input id="admin-password" type="password" placeholder="Enter admin password" autocomplete="current-password" style="padding-right:44px">
-        <button type="button" onclick="togglePw()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;font-size:1.1rem;color:var(--muted);padding:4px">👁</button>
-      </div>
-    </div>
-
-    <label class="remember-row">
-      <input type="checkbox" id="admin-remember" style="width:16px;height:16px;accent-color:var(--pink)">
-      <span>Remember me for 30 days</span>
-    </label>
-
-    <button class="login-btn" id="login-btn" onclick="doAdminLogin()">Sign In →</button>
-    <div id="login-error" style="display:none;font-size:.78rem;color:#dc2626;margin-top:12px;text-align:center;padding:10px;background:#fee2e2;border-radius:12px"></div>
-
-    <p class="login-foot">Chella Designs © <span id="login-yr"></span></p>
-  </div>
-</div>
-
 <div class="bg-blobs">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
 </div>
 
-<div class="flash-banner" id="flash-banner">
-  <span>🔔</span>
-  <span id="flash-text">New order received!</span>
+<!-- ============ ADMIN LOGIN ============ -->
+<div id="login-screen" class="show">
+  <div class="login-card">
+    <div class="login-logo">🛡️</div>
+    <h2>Seller Login</h2>
+    <p class="login-sub">Sign in to manage orders & products.</p>
+    <div class="login-field"><label>Email</label><input id="login-email" type="email" placeholder="admin@chelladesigns.co.za" autocomplete="username"></div>
+    <div class="login-field"><label>Password</label><input id="login-password" type="password" placeholder="Password" autocomplete="current-password"></div>
+    <label class="remember-row"><input type="checkbox" id="login-remember" checked> Keep me signed in</label>
+    <button class="login-btn" id="login-btn" onclick="doAdminLogin()">Sign In</button>
+    <div class="login-foot">🔒 Authorised staff only.</div>
+  </div>
 </div>
 
-<header>
+<!-- ============ HEADER ============ -->
+<header style="display:none" id="app-header">
   <div class="nav-wrap">
     <div class="logo-container">
-      <img src="chella-logo.png" alt="Chella Designs" class="logo-img" id="dash-logo"
+      <img src="chella-logo.png" alt="Chella Designs" class="logo-img"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
       <div class="logo-fallback">Chella</div>
       <div class="brand-text">
         <span class="b1">Chella</span>
-        <span class="b2">DESIGNS</span>
+        <span class="b2">SELLER</span>
       </div>
     </div>
-    <div class="dash-badge connecting" id="dash-badge">
-      <span class="live-dot"></span> <span id="dash-badge-text">Connecting…</span>
-    </div>
+    <div class="dash-badge" id="conn-badge"><span class="live-dot"></span>DASHBOARD</div>
     <div class="nav-actions">
-      <button class="icon-btn" onclick="manualRefresh()" title="Refresh">
-        <span id="refresh-ico">🔄</span>
-        <span class="notify-dot" id="pending-dot" style="display:none">0</span>
-      </button>
-      <button class="icon-btn" onclick="logout()" title="Logout">🚪</button>
+      <button class="icon-btn" id="refresh-btn" onclick="refreshAll()" title="Refresh">🔄</button>
+      <button class="icon-btn" onclick="logoutAdmin()" title="Sign out">🚪</button>
     </div>
   </div>
 </header>
 
-<main id="main-dashboard">
+<!-- ============ MAIN ============ -->
+<main id="app-main">
   <div class="section-head">
     <h2>Seller <span>Dashboard</span></h2>
     <div class="underline"></div>
-    <p>Manage orders, products, pricing and your site logo — all in real time.</p>
+    <p>Manage orders, inspect customisation, and update your catalogue.</p>
   </div>
 
-  <div class="dash-stats" id="dash-stats"></div>
-  <div class="dash-tabs" id="dash-tabs"></div>
+  <div class="dash-stats" id="stats-row"></div>
 
-  <div class="table-wrap">
-    <div class="table-scroll">
-      <table class="dash">
-        <thead>
-          <tr>
-            <th>Reference</th><th>Customer</th><th>Contact</th><th>Delivery Address</th>
-            <th>Items</th><th>Total</th><th>Status</th><th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="dashboard-orders"></tbody>
-      </table>
-    </div>
-  </div>
+  <div class="dash-tabs" id="tabs-row"></div>
 
-  <div class="chart-card">
-    <h3>📊 Revenue by Category</h3>
-    <div class="bars" id="revenue-chart"></div>
-  </div>
-
-  <!-- MANAGE SHOP -->
-  <div class="chart-card">
-    <h3>🛍️ Manage Shop Products
-      <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
-        <button class="act act-accept" onclick="openProductEditor()">➕ Add Product</button>
-        <button class="act act-view" onclick="refreshProducts()">🔄 Reload</button>
-      </span>
-    </h3>
-    <div class="table-scroll">
-      <table class="dash">
-        <thead>
-          <tr>
-            <th>Image/Emoji</th><th>Name</th><th>Category</th>
-            <th>Price</th><th>Old Price</th><th>Discount</th>
-            <th>Active</th><th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="products-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- SITE SETTINGS -->
-  <div class="chart-card">
-    <h3>🎨 Site Settings — Logo</h3>
-    <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center">
-      <div style="text-align:center">
-        <p style="font-size:.75rem;color:var(--muted);margin-bottom:8px">Current Logo</p>
-        <img id="settings-logo-preview" src="chella-logo.png"
-             style="width:110px;height:110px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 6px 20px rgba(190,24,93,.18);border:1px solid var(--line)">
-      </div>
-      <div style="flex:1;min-width:240px">
-        <label style="display:block;font-size:.78rem;font-weight:700;margin-bottom:8px">Upload New Logo</label>
-        <input type="file" id="logo-file-input" accept="image/*"
-               style="padding:10px;border:1.5px solid var(--line);border-radius:12px;width:100%;background:#fcfcfd">
-        <button class="act act-next" style="margin-top:12px" onclick="uploadLogo()">⬆ Upload Logo</button>
-        <p style="font-size:.72rem;color:var(--muted);margin-top:8px">PNG/JPG/SVG — square recommended. Updates everywhere instantly.</p>
-      </div>
-    </div>
-  </div>
+  <div id="tab-content"></div>
 </main>
-
-<!-- PRODUCT EDITOR MODAL -->
-<div id="product-modal" class="admin-modal-overlay" onclick="if(event.target===this)closeProductEditor()">
-  <div class="admin-modal-box">
-    <div class="admin-modal-head">
-      <h3 id="pm-title">Add Product</h3>
-      <button class="admin-modal-close" onclick="closeProductEditor()">✕</button>
-    </div>
-    <div class="admin-modal-body">
-      <input type="hidden" id="pm-id">
-      
-      <div class="admin-form-group">
-        <label>Product Image</label>
-        <input type="file" id="pm-image" accept="image/*" style="padding:10px;border:1.5px solid var(--line);border-radius:12px;width:100%;background:#fcfcfd">
-        <p style="font-size:.72rem;color:var(--muted);margin-top:4px">Upload an image (Max 2MB). If left blank, the emoji will be used.</p>
-      </div>
-
-      <div class="admin-form-group">
-        <label>Product Name *</label>
-        <input id="pm-name" placeholder="Custom Mug">
-      </div>
-      <div class="admin-form-row">
-        <div class="admin-form-group">
-          <label>Category *</label>
-          <select id="pm-cat">
-            <option>Mugs</option><option>Mouse Pads</option><option>Cake Toppers</option>
-            <option>Key Rings</option><option>Stickers</option><option>Colouring Books</option>
-            <option>Smarties Shaker</option><option>T-Shirts</option>
-          </select>
-        </div>
-        <div class="admin-form-group">
-          <label>Emoji</label>
-          <input id="pm-emoji" placeholder="☕" maxlength="4">
-        </div>
-        <div class="admin-form-group">
-          <label>Price (R) *</label>
-          <input id="pm-price" type="number" step="0.01" min="0" placeholder="89.99">
-        </div>
-        <div class="admin-form-group">
-          <label>Old Price (R)</label>
-          <input id="pm-oldprice" type="number" step="0.01" min="0" placeholder="119.99">
-        </div>
-        <div class="admin-form-group">
-          <label>Discount %</label>
-          <input id="pm-discount" type="number" min="0" max="100" placeholder="0">
-        </div>
-        <div class="admin-form-group">
-          <label>Badge</label>
-          <input id="pm-badge" placeholder="Bestseller">
-        </div>
-      </div>
-      <div class="admin-form-group">
-        <label>Description</label>
-        <textarea id="pm-desc" rows="3" placeholder="Beautiful handcrafted mug..."></textarea>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
-        <input type="checkbox" id="pm-active" checked style="width:18px;height:18px;accent-color:var(--pink)">
-        <label for="pm-active" style="font-size:.82rem;font-weight:600">Active (visible in shop)</label>
-      </div>
-    </div>
-    <div class="admin-modal-foot">
-      <button onclick="closeProductEditor()" class="act act-view" style="flex:1;justify-content:center;padding:12px">Cancel</button>
-      <button onclick="saveProduct()" class="act act-accept" style="flex:1;justify-content:center;padding:12px" id="save-product-btn">💾 Save</button>
-    </div>
-  </div>
-</div>
 
 <div class="toast-wrap" id="toast-wrap"></div>
 
 <script>
 /* ============================================================
-   CREDENTIALS & CONSTANTS
+   SUPABASE CONFIG
    ============================================================ */
 const SUPABASE_URL  = 'https://ameievgeatgzqtdhdktq.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFtZWlldmdlYXRnenF0ZGhka3RxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMDk2MTQsImV4cCI6MjExMDc4NTYxNH0.1ifjvin1cjPWRDH_qgXwb_CbjGDKzJ0PbXnzBDXHVpM';
 
-const SESSION_FLAG    = 'chella_dash_session';
-const REMEMBER_FLAG   = 'chella_dash_remember';
-const REMEMBER_MS     = 30 * 24 * 60 * 60 * 1000; // 30 days
-const STATUS_FLOW     = ['Pending','Accepted','Printing','Shipped','Completed'];
+let sb = null;
+let ORDERS = [];
+let PRODUCTS = [];
+let currentTab = 'orders';
+let selectedStatusFilter = 'all';
 
 const $ = id => document.getElementById(id);
-const R = n => 'R' + Number(n).toFixed(2).replace(/\.00$/,'');
-const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R = n => 'R' + Number(n).toFixed(2);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeJsonParse = (s, fb) => { try { return JSON.parse(s); } catch(e){ return fb; } };
 
-let sb = null;
-let allOrders = [];
-let allProducts = [];
-let selectedStatusFilter = 'all';
-let newOrderRefs = new Set();
-let bootstrapped = false;
+/* ============================================================
+   TOASTS
+   ============================================================ */
+function toast(msg, type='pink'){
+  const wrap = $('toast-wrap');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = msg;
+  wrap.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(-16px)'; setTimeout(()=>t.remove(),350); }, 3000);
+}
 
 /* ============================================================
-   INIT SUPABASE
+   SUPABASE INIT
    ============================================================ */
 function waitForSupabase(){
   return new Promise(resolve => {
@@ -467,650 +323,360 @@ function waitForSupabase(){
         clearInterval(iv);
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
         resolve(sb);
-      } else if (tries > 60){
-        clearInterval(iv); resolve(null);
-      }
+      } else if (tries > 60){ clearInterval(iv); resolve(null); }
     }, 100);
   });
 }
 
-function setBadge(state, text){
-  const b = $('dash-badge');
-  const t = $('dash-badge-text');
-  if (!b || !t) return;
-  b.classList.remove('offline','connecting');
-  if (state) b.classList.add(state);
-  t.innerText = text;
-}
-
 /* ============================================================
-   TOASTS
+   ADMIN SESSION
    ============================================================ */
-function toast(msg, type='pink'){
-  const wrap = $('toast-wrap');
-  const t = document.createElement('div');
-  t.className = 'toast ' + type;
-  t.innerHTML = msg;
-  wrap.appendChild(t);
-  setTimeout(()=>{ t.style.opacity = '0'; t.style.transform = 'translateY(-16px)'; setTimeout(()=>t.remove(),350); }, 3000);
+const ADMIN_SESSION_KEY = 'chella_admin_session';
+const ADMIN_TIMEOUT_MS  = 8 * 60 * 60 * 1000; // 8 hours
+
+function adminSession(){
+  try{
+    const s = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+    if (!s) return null;
+    if (Date.now() - s.timestamp > ADMIN_TIMEOUT_MS){ localStorage.removeItem(ADMIN_SESSION_KEY); return null; }
+    s.timestamp = Date.now();
+    localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(s));
+    return s.user;
+  }catch(e){ return null; }
 }
 
-/* ============================================================
-   AUTHENTICATION
-   ============================================================ */
-function isLoggedIn(){
-  try { if (sessionStorage.getItem(SESSION_FLAG) === '1') return true; } catch(e){}
-  try {
-    const raw = localStorage.getItem(REMEMBER_FLAG);
-    if (raw){
-      const data = JSON.parse(raw);
-      if (data.token && data.expires > Date.now()){
-        sessionStorage.setItem(SESSION_FLAG, '1');
-        return true;
-      } else {
-        localStorage.removeItem(REMEMBER_FLAG);
-      }
-    }
-  } catch(e){}
-  return false;
+function startAdminSession(user, remember){
+  const payload = { user, timestamp: Date.now() };
+  try{
+    if (remember) localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(payload));
+    else sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(payload));
+  }catch(e){}
 }
 
-function showLoginScreen(){
+function logoutAdmin(){
+  try{ localStorage.removeItem(ADMIN_SESSION_KEY); sessionStorage.removeItem(ADMIN_SESSION_KEY); }catch(e){}
+  $('app-header').style.display = 'none';
+  $('app-main').classList.remove('show');
   $('login-screen').classList.add('show');
-  $('login-yr').textContent = new Date().getFullYear();
-  setTimeout(() => $('admin-password')?.focus(), 300);
+  toast('👋 Signed out', 'pink');
 }
 
-function hideLoginScreen(){
-  $('login-screen').classList.remove('show');
-  $('main-dashboard').classList.add('show');
-}
-
-function togglePw(){
-  const inp = $('admin-password');
-  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
-}
-
+/* ============================================================
+   ADMIN LOGIN
+   ============================================================ */
 async function doAdminLogin(){
-  let email = $('admin-email').value.trim().toLowerCase();
-  const password = $('admin-password').value;
-  const remember = $('admin-remember').checked;
-  const errBox = $('login-error');
-  const btn = $('login-btn');
+  const email = $('login-email').value.trim().toLowerCase();
+  const pw = $('login-password').value;
+  const remember = $('login-remember')?.checked !== false;
 
-  errBox.style.display = 'none';
+  if (!email || !pw){ toast('Enter email and password', 'error'); return; }
+  if (!sb){ toast('Connecting… try again', 'error'); return; }
 
-  if (!email || !password){
-    errBox.textContent = '⚠ Please enter username/email and password';
-    errBox.style.display = 'block';
+  $('login-btn').disabled = true;
+  $('login-btn').textContent = '⏳ Signing in...';
+
+  const { data, error } = await sb.rpc('login_admin', {
+    p_email: email,
+    p_password: pw
+  });
+
+  $('login-btn').disabled = false;
+  $('login-btn').textContent = 'Sign In';
+
+  if (error || !data?.ok){
+    toast('❌ ' + (error?.message || data?.error || 'Invalid credentials'), 'error');
     return;
   }
 
-  // Convert username to email format for database
-  if (email === 'chellaadmin') {
-    email = 'chellaadmin@chella.local';
-  }
+  startAdminSession(data.user || { email, full_name: email }, remember);
 
-  if (!sb) {
-    btn.textContent = 'Connecting…';
-    sb = await waitForSupabase();
-    if (!sb) {
-      errBox.textContent = '⚠ Cloud not ready — check internet and reload';
-      errBox.style.display = 'block';
-      btn.disabled = false;
-      btn.textContent = 'Sign In →';
-      return;
-    }
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'Signing in…';
-
-  try {
-    const { data, error } = await sb.rpc('admin_login', {
-      p_email: email,
-      p_password: password
-    });
-
-    if (error) throw new Error(error.message);
-    const result = Array.isArray(data) ? data[0] : data;
-
-    if (!result || !result.ok) {
-      throw new Error(result?.error || 'Invalid credentials');
-    }
-
-    sessionStorage.setItem(SESSION_FLAG, '1');
-    
-    if (remember){
-      localStorage.setItem(REMEMBER_FLAG, JSON.stringify({
-        token: result.token,
-        email: result.email,
-        expires: Date.now() + REMEMBER_MS
-      }));
-    }
-
-    btn.textContent = '✓ Welcome';
-    hideLoginScreen();
-    toast('👋 Welcome back, Admin', 'teal');
-
-    await bootstrapDashboard();
-
-  } catch(err){
-    console.error("Login Error:", err);
-    errBox.textContent = '❌ ' + err.message;
-    errBox.style.display = 'block';
-    btn.disabled = false;
-    btn.textContent = 'Sign In →';
-  }
-}
-
-function logout(){
-  try { sessionStorage.removeItem(SESSION_FLAG); } catch(e){}
-  try { localStorage.removeItem(REMEMBER_FLAG); } catch(e){}
-  window.location.reload(); 
+  $('login-screen').classList.remove('show');
+  $('app-header').style.display = '';
+  $('app-main').classList.add('show');
+  toast('👋 Welcome, admin', 'teal');
+  await loadAll();
 }
 
 /* ============================================================
-   ORDERS
+   LOAD
    ============================================================ */
-async function loadOrders(){
-  if (!sb) return [];
-  const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
-  if (error){ console.error('loadOrders:', error); setBadge('offline','Cloud offline'); return []; }
-  setBadge(null, 'LIVE • Connected');
-  return (data || []).map(o => ({
-    id: o.id, ref: o.ref, customer: o.customer, email: o.email, phone: o.phone,
-    city: o.city, address: o.address, notes: o.notes,
-    items: typeof o.items === 'string' ? safeJsonParse(o.items, []) : (o.items || []),
-    subtotal: Number(o.subtotal) || 0, delivery: Number(o.delivery) || 0,
-    discount: Number(o.discount) || 0, total: Number(o.total) || 0,
-    status: o.status, method: o.method,
-    placedBy: o.placed_by || o.email, date: o.date, createdAt: o.created_at
-  }));
-}
-
-async function updateOrderStatusInCloud(ref, status){
-  if (!sb) return false;
-  const { error } = await sb.from('orders').update({ status }).eq('ref', ref);
-  if (error){ console.error('updateOrderStatus:', error); return false; }
-  return true;
-}
-
-/* ============================================================
-   FLASH BANNER
-   ============================================================ */
-let flashTimer = null;
-function flashNewOrder(order){
-  const banner = $('flash-banner');
-  const text = $('flash-text');
-  if (!banner || !text) return;
-  text.innerText = `New order from ${order?.customer || 'Customer'} — ${order?.total ? R(order.total) : ''}`;
-  banner.classList.add('show');
-  clearTimeout(flashTimer);
-  flashTimer = setTimeout(() => banner.classList.remove('show'), 5000);
-}
-
-/* ============================================================
-   DASHBOARD RENDER
-   ============================================================ */
-function renderDashboard(){
-  updatePendingDot();
+async function loadAll(){
+  if (!sb) return;
+  await Promise.all([loadOrders(), loadProducts()]);
   renderStats();
   renderTabs();
-  renderTable();
-  renderChart();
+  renderTabContent();
 }
 
-function updatePendingDot(){
-  const badge = $('pending-dot');
-  if (!badge) return;
-  const pending = allOrders.filter(o => o.status === 'Pending').length;
-  if (pending > 0){ badge.innerText = pending; badge.style.display = 'flex'; }
-  else { badge.style.display = 'none'; }
+async function loadOrders(){
+  const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending:false });
+  if (error){ console.error(error); toast('Failed to load orders', 'error'); return; }
+  ORDERS = data || [];
 }
 
+async function loadProducts(){
+  const { data, error } = await sb.from('products').select('*').order('created_at', { ascending:false });
+  if (error){ console.error(error); toast('Failed to load products', 'error'); return; }
+  PRODUCTS = data || [];
+}
+
+async function refreshAll(){
+  $('refresh-btn').classList.add('spinning');
+  await loadAll();
+  setTimeout(()=>$('refresh-btn').classList.remove('spinning'), 600);
+  toast('✅ Refreshed', 'teal');
+}
+
+/* ============================================================
+   STATS
+   ============================================================ */
 function renderStats(){
-  const total = allOrders.length;
-  const revenue = allOrders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + o.total, 0);
-  const pending = allOrders.filter(o => o.status === 'Pending').length;
-  const completed = allOrders.filter(o => o.status === 'Completed').length;
+  const total = ORDERS.length;
+  const pending = ORDERS.filter(o => ['Pending','Awaiting Payment'].includes(o.status)).length;
+  const revenue = ORDERS.filter(o => ['Completed','Shipped'].includes(o.status)).reduce((s,o)=>s+Number(o.total||0),0);
+  const customised = ORDERS.reduce((s,o) => {
+    const items = typeof o.items === 'string' ? safeJsonParse(o.items, []) : (o.items||[]);
+    return s + items.filter(i => i.custom_text || i.custom_image).length;
+  }, 0);
 
-  $('dash-stats').innerHTML = `
-    <div class="stat-card c1" style="animation-delay:.05s">
-      <div class="sc-top"><span class="sc-lbl">Total Orders</span><div class="sc-ico">📦</div></div>
+  $('stats-row').innerHTML = `
+    <div class="stat-card c1">
+      <div class="sc-top"><div class="sc-ico">🧾</div></div>
       <div class="sc-val">${total}</div>
-      <div class="sc-trend">▲ All time</div>
+      <div class="sc-lbl">Total Orders</div>
     </div>
-    <div class="stat-card c2" style="animation-delay:.1s">
-      <div class="sc-top"><span class="sc-lbl">Revenue</span><div class="sc-ico">💰</div></div>
-      <div class="sc-val">${R(revenue)}</div>
-      <div class="sc-trend">▲ Excludes cancelled</div>
-    </div>
-    <div class="stat-card c3" style="animation-delay:.15s">
-      <div class="sc-top"><span class="sc-lbl">Awaiting Action</span><div class="sc-ico">⏳</div></div>
+    <div class="stat-card c2">
+      <div class="sc-top"><div class="sc-ico">⏳</div></div>
       <div class="sc-val">${pending}</div>
-      <div class="sc-trend ${pending ? 'warn' : ''}">${pending ? '⚠ Needs review' : '✓ All caught up'}</div>
+      <div class="sc-lbl">Pending</div>
     </div>
-    <div class="stat-card c4" style="animation-delay:.2s">
-      <div class="sc-top"><span class="sc-lbl">Completed</span><div class="sc-ico">✅</div></div>
-      <div class="sc-val">${completed}</div>
-      <div class="sc-trend">▲ Delivered</div>
-    </div>`;
+    <div class="stat-card c3">
+      <div class="sc-top"><div class="sc-ico">💰</div></div>
+      <div class="sc-val">${R(revenue)}</div>
+      <div class="sc-lbl">Revenue</div>
+    </div>
+    <div class="stat-card c4">
+      <div class="sc-top"><div class="sc-ico">🎨</div></div>
+      <div class="sc-val">${customised}</div>
+      <div class="sc-lbl">Custom Items</div>
+    </div>
+  `;
 }
 
+/* ============================================================
+   TABS
+   ============================================================ */
 function renderTabs(){
-  const counts = {
-    all: allOrders.length,
-    Pending: allOrders.filter(o => o.status === 'Pending').length,
-    Accepted: allOrders.filter(o => o.status === 'Accepted').length,
-    Printing: allOrders.filter(o => o.status === 'Printing').length,
-    Shipped: allOrders.filter(o => o.status === 'Shipped').length,
-    Completed: allOrders.filter(o => o.status === 'Completed').length,
-    Cancelled: allOrders.filter(o => o.status === 'Cancelled').length
-  };
-  const tabs = [['all','🌐 All'], ...STATUS_FLOW.map(s => [s, s]), ['Cancelled','Cancelled']];
-  $('dash-tabs').innerHTML = tabs.map(([key, label]) => `
-    <button class="dtab ${selectedStatusFilter === key ? 'active' : ''}" onclick="setStatusFilter('${key}')">
-      ${label}<span class="cnt">${counts[key] ?? 0}</span>
-      ${key === 'Pending' && counts.Pending > 0 ? '<span class="new-dot"></span>' : ''}
-    </button>`).join('');
+  const tabs = [
+    { id:'orders', label:'📦 Orders' },
+    { id:'products', label:'🛍️ Products' }
+  ];
+  $('tabs-row').innerHTML = tabs.map(t =>
+    `<button class="dtab ${currentTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join('');
 }
 
-function setStatusFilter(s){ selectedStatusFilter = s; renderTabs(); renderTable(); }
+function switchTab(id){
+  currentTab = id;
+  renderTabs();
+  renderTabContent();
+}
 
-function renderTable(){
-  const tbody = $('dashboard-orders');
-  let list = allOrders;
+function renderTabContent(){
+  if (currentTab === 'orders') renderOrdersTab();
+  if (currentTab === 'products') renderProductsTab();
+}
+
+/* ============================================================
+   ORDERS TAB — WITH CUSTOMISATION VIEW + DOWNLOAD
+   ============================================================ */
+function renderOrdersTab(){
+  const wrap = $('tab-content');
+  const statuses = ['all','Pending','Awaiting Payment','Accepted','Printing','Shipped','Completed','Cancelled'];
+  let list = ORDERS;
   if (selectedStatusFilter !== 'all') list = list.filter(o => o.status === selectedStatusFilter);
 
+  const filterChips = statuses.map(s => {
+    const n = s==='all' ? ORDERS.length : ORDERS.filter(o=>o.status===s).length;
+    return `<button class="dtab ${selectedStatusFilter===s?'active':''}" style="font-size:.74rem;padding:8px 14px" onclick="setOrderFilter('${s.replace(/'/g,'\\\'')}')">${s==='all'?'All':s}<span class="cnt">${n}</span></button>`;
+  }).join('');
+
   if (!list.length){
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:60px 20px;color:var(--muted)">
-      <div style="font-size:3rem;margin-bottom:14px">📭</div>
-      <strong style="display:block;font-size:1rem;color:var(--ink);margin-bottom:6px">No orders in this view yet</strong>
-      <span style="font-size:.82rem">New customer orders appear here automatically.</span>
-    </td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = list.map(o => {
-    const isNew = newOrderRefs.has(o.ref);
-    const items = (o.items || []).map(i =>
-      `<div class="item-line"><span>${i.emoji || '📦'}</span><span><span class="il-q">×${i.qty}</span> ${escapeHtml(i.name)}</span></div>`
-    ).join('');
-    const idx = STATUS_FLOW.indexOf(o.status);
-    const canAdvance = idx >= 0 && idx < STATUS_FLOW.length - 1;
-
-    return `<tr class="${isNew ? 'is-new' : ''}">
-      <td>
-        <span class="ref-code">${escapeHtml(o.ref)}</span>
-        <span class="cust-sub">${escapeHtml(o.date || '')}</span>
-        ${isNew ? '<span class="status-pill sp-pending" style="margin-top:4px;font-size:.6rem;padding:3px 8px">🆕 NEW</span>' : ''}
-      </td>
-      <td><span class="cust-name">${escapeHtml(o.customer)}</span><span class="cust-sub">${escapeHtml(o.city)}</span></td>
-      <td><span class="cust-sub" style="color:var(--ink);font-weight:600">${escapeHtml(o.phone)}</span><span class="cust-sub">${escapeHtml(o.email)}</span></td>
-      <td style="max-width:200px">${escapeHtml(o.address)}${o.notes ? `<span class="cust-sub" style="color:var(--purple-deep)">📝 ${escapeHtml(o.notes)}</span>` : ''}</td>
-      <td style="max-width:250px">${items}</td>
-      <td><strong style="color:var(--pink-deep)">${R(o.total)}</strong><span class="cust-sub">${(o.method || 'card').toUpperCase()}</span></td>
-      <td><span class="status-pill sp-${o.status.toLowerCase()}">${o.status}</span></td>
-      <td>
-        <div class="act-row">
-          ${o.status === 'Pending' ? `
-            <button class="act act-accept" onclick="setOrderStatus('${o.ref}','Accepted')">✓ Accept</button>
-            <button class="act act-reject" onclick="setOrderStatus('${o.ref}','Cancelled')">✕ Reject</button>
-          ` : ''}
-          ${canAdvance && o.status !== 'Pending' ? `
-            <button class="act act-next" onclick="advanceOrder('${o.ref}')">▶ ${STATUS_FLOW[idx + 1]}</button>
-          ` : ''}
-          ${o.status === 'Cancelled' ? `
-            <button class="act act-view" onclick="setOrderStatus('${o.ref}','Pending')">↺ Restore</button>
-          ` : ''}
-          ${o.status === 'Completed' ? `<span style="font-size:.75rem;color:#16a34a;font-weight:700">🎉 Done</span>` : ''}
+    wrap.innerHTML = `<div class="dash-tabs">${filterChips}</div>
+      <div class="table-wrap">
+        <div class="empty-state">
+          <span class="big">📭</span>
+          <strong>No orders</strong>
+          <p style="font-size:.82rem;margin-top:6px">Orders will appear here as customers shop.</p>
         </div>
-      </td>
-    </tr>`;
-  }).join('');
-}
-
-async function setOrderStatus(ref, status){
-  const ok = await updateOrderStatusInCloud(ref, status);
-  if (!ok){ toast('❌ Cloud update failed', 'error'); return; }
-  const o = allOrders.find(x => x.ref === ref);
-  if (o) o.status = status;
-  newOrderRefs.delete(ref);
-  renderDashboard();
-  toast(`📋 ${ref} → ${status}`, status === 'Cancelled' ? 'pink' : 'teal');
-}
-
-async function advanceOrder(ref){
-  const o = allOrders.find(x => x.ref === ref);
-  if (!o) return;
-  const idx = STATUS_FLOW.indexOf(o.status);
-  if (idx < STATUS_FLOW.length - 1) await setOrderStatus(ref, STATUS_FLOW[idx + 1]);
-}
-
-function renderChart(){
-  const wrap = $('revenue-chart');
-  const totals = {};
-  allOrders.filter(o => o.status !== 'Cancelled').forEach(o => {
-    (o.items || []).forEach(i => { totals[i.cat] = (totals[i.cat] || 0) + i.unitPrice * i.qty; });
-  });
-  const entries = Object.entries(totals).filter(([,v]) => v > 0);
-  if (!entries.length){
-    wrap.innerHTML = '<p style="color:var(--muted);font-size:.85rem;text-align:center;padding:20px">No revenue data yet.</p>';
+      </div>`;
     return;
   }
-  const max = Math.max(...entries.map(d => d[1]), 1);
-  const colours = [
-    'linear-gradient(180deg,#ec4899,#be185d)',
-    'linear-gradient(180deg,#14b8a6,#0f766e)',
-    'linear-gradient(180deg,#a855f7,#7e22ce)',
-    'linear-gradient(180deg,#eab308,#ca8a04)',
-    'linear-gradient(180deg,#f97316,#c2410c)',
-    'linear-gradient(180deg,#3b82f6,#1d4ed8)',
-    'linear-gradient(180deg,#ec4899,#a855f7)',
-    'linear-gradient(180deg,#22d3ee,#0891b2)'
-  ];
-  wrap.innerHTML = entries.map(([cat, val], i) => {
-    const h = Math.max(6, (val / max) * 100);
-    return `<div class="bar-col">
-      <div class="bar" style="height:${h}%;background:${colours[i % colours.length]};animation-delay:${i*0.08}s">
-        <span class="bar-val">R${val.toFixed(0)}</span>
+
+  wrap.innerHTML = `
+    <div class="dash-tabs">${filterChips}</div>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table class="dash">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Customer</th>
+              <th>Items &amp; Customisation</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(o => {
+              const items = typeof o.items === 'string' ? safeJsonParse(o.items, []) : (o.items||[]);
+              const statusKey = String(o.status||'').toLowerCase().replace(/\s+/g,'-');
+              return `<tr>
+                <td>
+                  <div class="ref-cell">${esc(o.ref)}</div>
+                  <div style="font-size:.7rem;color:var(--muted);margin-top:3px">${esc(o.date||'')}</div>
+                </td>
+                <td class="cust-cell">
+                  <strong>${esc(o.customer||'')}</strong>
+                  <small>${esc(o.email||'')}</small>
+                  <small>${esc(o.phone||'')}</small>
+                  <small>${esc(o.city||'')}</small>
+                </td>
+                <td class="items-cell">
+                  ${items.map((i, idx) => {
+                    return `<div class="item-line">
+                      <span class="il-emo">${i.emoji || '📦'}</span>
+                      <div class="il-main">
+                        <div class="il-name">${esc(i.name)} ×${i.qty} — ${R(i.unitPrice*i.qty)}</div>
+                        ${i.custom_text ? `<span class="il-custom">📝 ${esc(i.custom_text)}</span>` : ''}
+                        ${i.custom_image ? `
+                          <div class="il-img"><img src="${i.custom_image}" alt="custom design"></div>
+                          <div class="il-actions">
+                            <a class="il-btn dl" href="${i.custom_image}" download="custom-${esc(o.ref)}-${idx}.png">⬇ Download image</a>
+                          </div>
+                        ` : ''}
+                      </div>
+                    </div>`;
+                  }).join('')}
+                </td>
+                <td><strong style="color:var(--pink-deep)">${R(o.total)}</strong></td>
+                <td><span class="status-pill sp-${statusKey}">${esc(o.status)}</span></td>
+                <td>
+                  <select class="status-select" onchange="updateOrderStatus('${esc(o.ref)}', this.value)">
+                    ${['Pending','Awaiting Payment','Accepted','Printing','Shipped','Completed','Cancelled'].map(s =>
+                      `<option ${s===o.status?'selected':''}>${s}</option>`
+                    ).join('')}
+                  </select>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
       </div>
-      <span class="bar-lbl">${escapeHtml(cat)}</span>
-    </div>`;
-  }).join('');
+    </div>
+  `;
 }
 
-async function manualRefresh(){
-  const ico = $('refresh-ico');
-  if (ico){ ico.classList.add('spinning'); setTimeout(() => ico.classList.remove('spinning'), 800); }
-  allOrders = await loadOrders();
-  renderDashboard();
-  await refreshProducts();
-  await loadLogo();
-  toast('🔄 Data refreshed', 'teal');
+function setOrderFilter(s){
+  selectedStatusFilter = s;
+  renderOrdersTab();
 }
 
-/* ============================================================
-   PRODUCT MANAGEMENT
-   ============================================================ */
-async function loadProducts(){
-  if (!sb) return [];
-  const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
-  if (error){ console.error(error); return []; }
-  return data || [];
-}
-
-async function refreshProducts(){
-  allProducts = await loadProducts();
-  renderProductTable();
-}
-
-function renderProductTable(){
-  const tb = $('products-tbody');
-  if (!tb) return;
-  if (!allProducts.length){
-    tb.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--muted)">No products yet. Click "Add Product".</td></tr>`;
-    return;
-  }
-  tb.innerHTML = allProducts.map(p => `
-    <tr>
-      <td style="font-size:1.4rem">${p.image_url ? `<img src="${p.image_url}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">` : (p.emoji || '📦')}</td>
-      <td><strong>${escapeHtml(p.name)}</strong><br><span class="cust-sub">${escapeHtml(p.description || '')}</span></td>
-      <td><span class="status-pill sp-accepted">${escapeHtml(p.cat)}</span></td>
-      <td><strong style="color:var(--pink-deep)">R${Number(p.price).toFixed(2)}</strong></td>
-      <td>${p.old_price ? 'R' + Number(p.old_price).toFixed(2) : '—'}</td>
-      <td>${p.discount ? `<span class="status-pill sp-pending">${p.discount}% off</span>` : '—'}</td>
-      <td>${p.active ? '✅' : '🚫'}</td>
-      <td>
-        <div class="act-row">
-          <button class="act act-view" onclick="editProduct('${p.id}')">✏ Edit</button>
-          <button class="act act-reject" onclick="deleteProduct('${p.id}')">🗑 Delete</button>
-        </div>
-      </td>
-    </tr>`).join('');
-}
-
-function openProductEditor(){
-  $('pm-title').innerText = 'Add Product';
-  ['pm-id','pm-name','pm-emoji','pm-price','pm-oldprice','pm-discount','pm-badge','pm-desc'].forEach(id => $(id).value = '');
-  $('pm-image').value = ''; // Clear file input
-  $('pm-active').checked = true;
-  $('pm-cat').value = 'Mugs';
-  $('product-modal').classList.add('active');
-}
-
-function closeProductEditor(){ $('product-modal').classList.remove('active'); }
-
-function editProduct(id){
-  const p = allProducts.find(x => x.id === id);
-  if (!p) return;
-  $('pm-title').innerText = 'Edit Product';
-  $('pm-id').value = p.id;
-  $('pm-name').value = p.name || '';
-  $('pm-cat').value = p.cat || 'Mugs';
-  $('pm-emoji').value = p.emoji || '';
-  $('pm-price').value = p.price || 0;
-  $('pm-oldprice').value = p.old_price || '';
-  $('pm-discount').value = p.discount || 0;
-  $('pm-badge').value = p.badge || '';
-  $('pm-desc').value = p.description || '';
-  $('pm-image').value = ''; // Clear file input on edit
-  $('pm-active').checked = !!p.active;
-  $('product-modal').classList.add('active');
-}
-
-async function saveProduct(){
-  const id = $('pm-id').value;
-  const btn = $('save-product-btn');
-  const imageFile = $('pm-image').files[0];
-  
-  btn.disabled = true;
-  btn.textContent = 'Saving...';
-
-  let imageUrl = null;
-
-  // 1. Upload image if one was selected
-  if (imageFile) {
-    if (imageFile.size > 2 * 1024 * 1024) {
-      toast('❌ Image must be under 2MB', 'error');
-      btn.disabled = false;
-      btn.textContent = '💾 Save';
-      return;
-    }
-
-    const ext = imageFile.name.split('.').pop();
-    const path = `product-${Date.now()}.${ext}`;
-
-    const { error: upErr } = await sb.storage.from('site-assets').upload(path, imageFile, { upsert: true });
-    if (upErr) {
-      toast('❌ Image upload failed: ' + upErr.message, 'error');
-      btn.disabled = false;
-      btn.textContent = '💾 Save';
-      return;
-    }
-
-    const { data: pub } = sb.storage.from('site-assets').getPublicUrl(path);
-    imageUrl = pub.publicUrl;
-  }
-
-  // 2. Save product data
-  const payload = {
-    name: $('pm-name').value.trim(),
-    cat: $('pm-cat').value,
-    emoji: $('pm-emoji').value.trim() || '📦',
-    price: Number($('pm-price').value) || 0,
-    old_price: $('pm-oldprice').value ? Number($('pm-oldprice').value) : null,
-    discount: Number($('pm-discount').value) || 0,
-    badge: $('pm-badge').value.trim() || null,
-    description: $('pm-desc').value.trim() || null,
-    active: $('pm-active').checked,
-    updated_at: new Date().toISOString()
-  };
-
-  if (imageUrl) payload.image_url = imageUrl;
-
-  if (!payload.name){ 
-    toast('❌ Name is required', 'error'); 
-    btn.disabled = false;
-    btn.textContent = '💾 Save';
-    return; 
-  }
-
-  let res;
-  if (id) res = await sb.from('products').update(payload).eq('id', id);
-  else   res = await sb.from('products').insert(payload);
-
-  if (res.error){ 
-    console.error(res.error); 
-    toast('❌ Save failed: ' + res.error.message, 'error'); 
-    btn.disabled = false;
-    btn.textContent = '💾 Save';
-    return; 
-  }
-
-  toast(id ? '✅ Product updated' : '✅ Product added', 'teal');
-  closeProductEditor();
-  await refreshProducts();
-  
-  btn.disabled = false;
-  btn.textContent = '💾 Save';
-}
-
-async function deleteProduct(id){
-  if (!confirm('Delete this product permanently?')) return;
-  const { error } = await sb.from('products').delete().eq('id', id);
-  if (error){ toast('❌ Delete failed', 'error'); return; }
-  toast('🗑 Product deleted', 'pink');
-  await refreshProducts();
-}
-
-/* ============================================================
-   LOGO MANAGEMENT
-   ============================================================ */
-async function loadLogo(){
+async function updateOrderStatus(ref, status){
   if (!sb) return;
-  const { data } = await sb.from('site_settings').select('value').eq('key', 'logo_url').maybeSingle();
-  const url = data?.value || 'chella-logo.png';
-  const img = $('settings-logo-preview');
-  if (img) img.src = url;
-  const hdr = $('dash-logo');
-  if (hdr) hdr.src = url;
-}
-
-async function uploadLogo(){
-  const fileInput = $('logo-file-input');
-  const file = fileInput.files[0];
-  if (!file){ toast('❌ Choose an image first', 'error'); return; }
-  if (file.size > 2 * 1024 * 1024){ toast('❌ Max 2MB', 'error'); return; }
-
-  const ext = file.name.split('.').pop();
-  const path = `logo-${Date.now()}.${ext}`;
-
-  const { error: upErr } = await sb.storage.from('site-assets').upload(path, file, { upsert: true });
-  if (upErr){ console.error(upErr); toast('❌ Upload failed: ' + upErr.message, 'error'); return; }
-
-  const { data: pub } = sb.storage.from('site-assets').getPublicUrl(path);
-  const url = pub.publicUrl;
-
-  const { error: dbErr } = await sb.from('site_settings').upsert({
-    key: 'logo_url', value: url, updated_at: new Date().toISOString()
-  });
-  if (dbErr){ toast('❌ Could not save setting', 'error'); return; }
-
-  $('settings-logo-preview').src = url;
-  $('dash-logo').src = url;
-  toast('🎨 Logo updated!', 'gold');
+  const { error } = await sb.from('orders').update({ status }).eq('ref', ref);
+  if (error){ toast('Failed: '+error.message, 'error'); return; }
+  toast(`✅ ${ref} → ${status}`, 'teal');
+  await loadOrders();
+  renderStats();
+  renderTabContent();
 }
 
 /* ============================================================
-   BOOTSTRAP
+   PRODUCTS TAB
    ============================================================ */
-async function bootstrapDashboard(){
-  if (bootstrapped) return;
-  bootstrapped = true;
-
-  setBadge('connecting', 'Connecting…');
-  const client = await waitForSupabase();
-  if (!client){
-    setBadge('offline', 'Cloud offline');
-    toast('⚠️ Could not connect to cloud', 'error');
+function renderProductsTab(){
+  const wrap = $('tab-content');
+  if (!PRODUCTS.length){
+    wrap.innerHTML = `<div class="table-wrap">
+      <div class="empty-state">
+        <span class="big">📦</span>
+        <strong>No products yet</strong>
+        <p style="font-size:.82rem;margin-top:6px">Add products via Supabase or your admin tools.</p>
+      </div>
+    </div>`;
     return;
   }
+  wrap.innerHTML = `<div class="pdash-grid">
+    ${PRODUCTS.map(p => `
+      <div class="pdash-card">
+        <div class="pdc-img">${p.image_url ? `<img src="${p.image_url}">` : (p.emoji||'📦')}</div>
+        <div class="pdc-body">
+          <span class="pdc-cat">${esc(p.cat||'')}</span>
+          <h4>${esc(p.name)}</h4>
+          <div class="pdc-price">${R(p.price)} ${p.discount>0?`<small style="font-weight:600;color:#16a34a"> · ${p.discount}% off</small>`:''}</div>
+        </div>
+        <div class="pdc-foot">
+          <button class="btn-mini" onclick="toggleProductActive('${esc(p.id)}', ${p.active===false?'true':'false'})">
+            ${p.active===false?'✅ Activate':'🚫 Deactivate'}
+          </button>
+        </div>
+      </div>
+    `).join('')}
+  </div>`;
+}
 
-  allOrders = await loadOrders();
-  renderDashboard();
-  await refreshProducts();
-  await loadLogo();
+async function toggleProductActive(id, active){
+  if (!sb) return;
+  const { error } = await sb.from('products').update({ active }).eq('id', id);
+  if (error){ toast('Failed: '+error.message, 'error'); return; }
+  toast(active?'✅ Product activated':'🚫 Product deactivated', 'teal');
+  await loadProducts();
+  renderTabContent();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(async function init(){
+  const client = await waitForSupabase();
+  if (!client){ toast('⚠️ Cloud connection failed', 'error'); return; }
+
+  const admin = adminSession();
+  if (admin){
+    $('login-screen').classList.remove('show');
+    $('app-header').style.display = '';
+    $('app-main').classList.add('show');
+    await loadAll();
+  }
 
   try {
-    sb.channel('dashboard-live')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, payload => {
-        if (payload.eventType === 'INSERT'){
-          const o = payload.new;
-          if (allOrders.some(x => x.ref === o.ref)) return;
-          const parsed = {
-            id: o.id, ref: o.ref, customer: o.customer, email: o.email, phone: o.phone,
-            city: o.city, address: o.address, notes: o.notes,
-            items: typeof o.items === 'string' ? safeJsonParse(o.items, []) : (o.items || []),
-            subtotal: Number(o.subtotal) || 0, delivery: Number(o.delivery) || 0,
-            discount: Number(o.discount) || 0, total: Number(o.total) || 0,
-            status: o.status, method: o.method,
-            placedBy: o.placed_by || o.email, date: o.date, createdAt: o.created_at
-          };
-          allOrders.unshift(parsed);
-          newOrderRefs.add(parsed.ref);
-          renderDashboard();
-          flashNewOrder(parsed);
-          toast('🎉 New order received! ' + parsed.ref, 'gold');
-        }
-        if (payload.eventType === 'UPDATE'){
-          const idx = allOrders.findIndex(x => x.ref === payload.new.ref);
-          if (idx >= 0){
-            allOrders[idx] = { ...allOrders[idx], status: payload.new.status };
-            renderDashboard();
-          }
-        }
-        if (payload.eventType === 'DELETE'){
-          allOrders = allOrders.filter(x => x.ref !== payload.old.ref);
-          renderDashboard();
-        }
+    sb.channel('admin-live')
+      .on('postgres_changes', { event:'*', schema:'public', table:'orders' }, async () => {
+        await loadOrders(); renderStats(); renderTabContent();
       })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => refreshProducts())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => loadLogo())
-      .subscribe();
+      .on('postgres_changes', { event:'*', schema:'public', table:'products' }, async () => {
+        await loadProducts(); renderTabContent();
+      })
+      .subscribe((status) => {
+        const badge = $('conn-badge');
+        if (!badge) return;
+        if (status === 'SUBSCRIBED'){ badge.classList.remove('offline','connecting'); badge.innerHTML = '<span class="live-dot"></span>DASHBOARD'; }
+        else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT'){ badge.classList.add('offline'); badge.innerHTML = '<span class="live-dot"></span>OFFLINE'; }
+        else { badge.classList.add('connecting'); badge.innerHTML = '<span class="live-dot"></span>CONNECTING'; }
+      });
   } catch(e){ console.warn('realtime:', e); }
-}
-
-/* ============================================================
-   PAGE INIT
-   ============================================================ */
-(async function pageInit(){
-  await waitForSupabase();
-
-  if (isLoggedIn()){
-    hideLoginScreen();
-    await bootstrapDashboard();
-  } else {
-    showLoginScreen();
-  }
 })();
 
-// Expose globals
+/* Expose for inline handlers */
 window.doAdminLogin = doAdminLogin;
-window.togglePw = togglePw;
-window.logout = logout;
-window.manualRefresh = manualRefresh;
-window.setStatusFilter = setStatusFilter;
-window.setOrderStatus = setOrderStatus;
-window.advanceOrder = advanceOrder;
-window.openProductEditor = openProductEditor;
-window.closeProductEditor = closeProductEditor;
-window.editProduct = editProduct;
-window.saveProduct = saveProduct;
-window.deleteProduct = deleteProduct;
-window.refreshProducts = refreshProducts;
-window.uploadLogo = uploadLogo;
+window.logoutAdmin = logoutAdmin;
+window.refreshAll = refreshAll;
+window.switchTab = switchTab;
+window.setOrderFilter = setOrderFilter;
+window.updateOrderStatus = updateOrderStatus;
+window.toggleProductActive = toggleProductActive;
 </script>
 </body>
 </html>
