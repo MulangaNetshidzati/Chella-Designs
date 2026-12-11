@@ -45,27 +45,10 @@ img{max-width:100%;display:block}
 @keyframes pulseLive{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}60%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
 
 /* ============ ADMIN LOGIN ============ */
-#login-screen{
-  position:fixed;inset:0;z-index:10000;
-  background:linear-gradient(135deg,#fff0f7 0%,#f5f3ff 45%,#ecfeff 100%);
-  display:none;align-items:center;justify-content:center;
-  padding:20px;overflow-y:auto;
-}
+#login-screen{position:fixed;inset:0;z-index:10000;background:linear-gradient(135deg,#fff0f7 0%,#f5f3ff 45%,#ecfeff 100%);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 #login-screen.show{display:flex}
-.login-card{
-  background:#fff;border-radius:26px;
-  padding:36px 30px;width:100%;max-width:420px;
-  box-shadow:0 30px 80px rgba(126,34,206,.2);
-  border:1px solid var(--line);
-  animation:fadeUp .5s cubic-bezier(.34,1.4,.64,1) both;
-}
-.login-logo{
-  width:70px;height:70px;border-radius:50%;
-  background:var(--grad-pink);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:2rem;margin:0 auto 16px;
-  box-shadow:0 14px 32px rgba(236,72,153,.35);
-}
+.login-card{background:#fff;border-radius:26px;padding:36px 30px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(126,34,206,.2);border:1px solid var(--line);animation:fadeUp .5s cubic-bezier(.34,1.4,.64,1) both}
+.login-logo{width:70px;height:70px;border-radius:50%;background:var(--grad-pink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 16px;box-shadow:0 14px 32px rgba(236,72,153,.35)}
 .login-card h2{font-size:1.5rem;text-align:center;margin-bottom:6px}
 .login-sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:24px}
 .login-field{margin-bottom:14px}
@@ -77,10 +60,6 @@ img{max-width:100%;display:block}
 .login-btn:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(236,72,153,.45)}
 .login-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .login-foot{text-align:center;font-size:.72rem;color:var(--muted);margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-@media(max-width:480px){
-  .login-card{padding:28px 22px}
-  .login-logo{width:60px;height:60px;font-size:1.6rem}
-}
 
 header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 4px 24px rgba(190,24,93,.06)}
 .nav-wrap{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px}
@@ -97,7 +76,7 @@ header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.92);backdr
 .dash-badge.offline .live-dot{background:#ef4444;animation:none}
 .dash-badge.connecting .live-dot{background:#6366f1}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.icon-btn{width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:var(--pink-deep);transition:.3s;position:relative;box-shadow:0 6px 16px rgba(190,24,93,.08)}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:var(--pink-deep);transition:.3s;box-shadow:0 6px 16px rgba(190,24,93,.08)}
 .icon-btn:hover{background:var(--grad-pink);color:#fff;border-color:transparent;transform:scale(1.08)}
 .icon-btn.spinning{animation:spin .8s linear}
 
@@ -127,7 +106,7 @@ main.show{display:block}
 .stat-card .sc-lbl{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
 .dash-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.dtab{padding:10px 18px;border-radius:50px;background:#fff;border:1.5px solid var(--line);font-size:.8rem;font-weight:600;color:var(--muted);transition:.3s;position:relative}
+.dtab{padding:10px 18px;border-radius:50px;background:#fff;border:1.5px solid var(--line);font-size:.8rem;font-weight:600;color:var(--muted);transition:.3s}
 .dtab:hover{border-color:var(--pink-soft);color:var(--pink-deep);transform:translateY(-2px)}
 .dtab.active{background:var(--grad-pink);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(236,72,153,.3)}
 .dtab .cnt{background:rgba(0,0,0,.08);border-radius:50px;padding:1px 8px;font-size:.7rem;margin-left:6px}
@@ -196,6 +175,24 @@ table.dash tbody tr:hover{background:#fffafc}
 .pdash-card .pdc-foot{display:flex;gap:5px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
 .pdash-card .pdc-foot .btn-mini{flex:1;min-width:0;padding:6px 8px;font-size:.68rem}
 
+/* CATEGORY LIST */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;transition:.3s;animation:fadeUp .4s both}
+.cat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--pink-soft)}
+.cat-card .cat-emoji{font-size:2rem;flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#fff0f7,#f5f3ff);display:flex;align-items:center;justify-content:center}
+.cat-card .cat-main{flex:1;min-width:0}
+.cat-card .cat-name{font-weight:700;font-size:.95rem;font-family:'Poppins'}
+.cat-card .cat-meta{font-size:.7rem;color:var(--muted);margin-top:2px}
+.cat-card .cat-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.cat-card .cat-actions button{padding:5px 10px;border-radius:50px;font-size:.68rem;font-weight:700;transition:.2s;background:#f4f4f5;color:var(--ink)}
+.cat-card .cat-actions button:hover{background:#e9e9ec}
+.cat-card .cat-actions .edit{background:#f5f3ff;color:var(--purple-deep)}
+.cat-card .cat-actions .edit:hover{background:var(--grad-pink);color:#fff}
+.cat-card .cat-actions .del{background:#fee2e2;color:#991b1b}
+.cat-card .cat-actions .del:hover{background:#ef4444;color:#fff}
+.cat-card .cat-actions .mv{background:#e0f7f5;color:var(--teal-deep);padding:5px 8px}
+.cat-card .cat-actions .mv:hover{background:var(--grad-teal);color:#fff}
+
 /* MODAL */
 .modal-overlay{position:fixed;inset:0;background:rgba(21,18,28,.55);backdrop-filter:blur(6px);z-index:1500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.35s}
 .modal-overlay.active{opacity:1;visibility:visible}
@@ -220,7 +217,7 @@ table.dash tbody tr:hover{background:#fffafc}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* IMAGE UPLOAD ZONE */
-.upload-zone{border:2px dashed var(--pink-soft);border-radius:14px;padding:18px;text-align:center;background:#fff7fb;cursor:pointer;transition:.25s;position:relative}
+.upload-zone{border:2px dashed var(--pink-soft);border-radius:14px;padding:18px;text-align:center;background:#fff7fb;cursor:pointer;transition:.25s}
 .upload-zone:hover{border-color:var(--pink);background:#fff0f7}
 .upload-zone.dragover{border-color:var(--pink);background:#ffe4f0}
 .upload-zone .uz-ico{font-size:2rem;margin-bottom:6px}
@@ -255,6 +252,8 @@ table.dash tbody tr:hover{background:#fffafc}
   .dash-badge{font-size:.62rem;padding:5px 11px}
   table.dash{min-width:900px}
   .grid-2{grid-template-columns:1fr}
+  .cat-card{flex-wrap:wrap}
+  .cat-card .cat-actions{width:100%;justify-content:flex-start}
 }
 @media(max-width:480px){
   main{padding:20px 14px 40px}
@@ -324,23 +323,12 @@ table.dash tbody tr:hover{background:#fffafc}
     </div>
     <div class="modal-body">
       <input type="hidden" id="pf-id">
-
       <div class="field"><label>Product Name *</label><input id="pf-name" type="text" placeholder="e.g. Personalised Mug"></div>
 
       <div class="grid-2">
         <div class="field">
           <label>Category *</label>
-          <input id="pf-cat" type="text" list="cat-list" placeholder="e.g. Mugs">
-          <datalist id="cat-list">
-            <option value="Mugs"></option>
-            <option value="Mouse Pads"></option>
-            <option value="Cake Toppers"></option>
-            <option value="Key Rings"></option>
-            <option value="Stickers"></option>
-            <option value="Colouring Books"></option>
-            <option value="Smarties Shaker"></option>
-            <option value="T-Shirts"></option>
-          </datalist>
+          <select id="pf-cat"></select>
         </div>
         <div class="field"><label>Emoji (fallback)</label><input id="pf-emoji" type="text" placeholder="📦" maxlength="4"></div>
       </div>
@@ -355,7 +343,6 @@ table.dash tbody tr:hover{background:#fffafc}
         <div class="field"><label>Badge (optional)</label><input id="pf-badge" type="text" placeholder="e.g. Best Seller"></div>
       </div>
 
-      <!-- IMAGE UPLOAD -->
       <div class="field">
         <label>Product Image</label>
         <div class="upload-zone" id="upload-zone" onclick="document.getElementById('pf-image-file').click()">
@@ -368,10 +355,8 @@ table.dash tbody tr:hover{background:#fffafc}
         <div class="upload-status" id="upload-status"></div>
       </div>
 
-      <div class="field"><label>Or paste image URL (optional)</label><input id="pf-image" type="url" placeholder="https://…"></div>
-
+      <div class="field"><label>Or paste image URL</label><input id="pf-image" type="url" placeholder="https://…"></div>
       <div class="field"><label>Description</label><textarea id="pf-desc" rows="2" placeholder="Short product description"></textarea></div>
-
       <div class="field" style="display:flex;align-items:center;gap:9px">
         <input id="pf-active" type="checkbox" checked style="width:auto;transform:scale(1.15)">
         <label for="pf-active" style="margin:0;font-size:.85rem">Visible in shop</label>
@@ -380,6 +365,28 @@ table.dash tbody tr:hover{background:#fffafc}
     <div class="modal-foot">
       <button class="btn-ghost" onclick="closeProductModal()">Cancel</button>
       <button class="btn-primary" id="pf-save" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CATEGORY FORM MODAL ============ -->
+<div class="modal-overlay" id="category-modal" onclick="if(event.target===this)closeCategoryModal()">
+  <div class="modal-box" style="max-width:440px">
+    <div class="modal-head">
+      <h3 id="cm-title">Add Category</h3>
+      <button class="modal-close" onclick="closeCategoryModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cf-id">
+      <div class="field"><label>Category Name *</label><input id="cf-name" type="text" placeholder="e.g. Mugs"></div>
+      <div class="grid-2">
+        <div class="field"><label>Emoji</label><input id="cf-emoji" type="text" placeholder="☕" maxlength="4"></div>
+        <div class="field"><label>Sort Order</label><input id="cf-order" type="number" min="0" placeholder="0"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeCategoryModal()">Cancel</button>
+      <button class="btn-primary" id="cf-save" onclick="saveCategory()">Save Category</button>
     </div>
   </div>
 </div>
@@ -403,9 +410,10 @@ const STORAGE_BUCKET = 'product-images';
 let sb = null;
 let ORDERS = [];
 let PRODUCTS = [];
+let CATEGORIES = [];
 let currentTab = 'orders';
 let selectedStatusFilter = 'all';
-let uploadedImageUrl = null;  // holds URL after upload
+let uploadedImageUrl = null;
 
 const $ = id => document.getElementById(id);
 const R = n => 'R' + Number(n).toFixed(2);
@@ -463,14 +471,11 @@ function adminSession(){
       return null;
     }
     s.timestamp = Date.now();
-    if (localStorage.getItem(ADMIN_SESSION_KEY))
-      localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(s));
-    else
-      sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(s));
+    if (localStorage.getItem(ADMIN_SESSION_KEY)) localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(s));
+    else sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(s));
     return s.user;
   }catch(e){ return null; }
 }
-
 function startAdminSession(user, remember){
   const payload = { user, timestamp: Date.now() };
   try{
@@ -478,7 +483,6 @@ function startAdminSession(user, remember){
     else sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(payload));
   }catch(e){}
 }
-
 function logoutAdmin(){
   try{ localStorage.removeItem(ADMIN_SESSION_KEY); sessionStorage.removeItem(ADMIN_SESSION_KEY); }catch(e){}
   $('app-header').style.display = 'none';
@@ -488,7 +492,7 @@ function logoutAdmin(){
 }
 
 /* ============================================================
-   ADMIN LOGIN — admin_login RPC
+   ADMIN LOGIN
    ============================================================ */
 async function doAdminLogin(){
   const email    = $('login-email').value.trim().toLowerCase();
@@ -497,7 +501,7 @@ async function doAdminLogin(){
   const btn      = $('login-btn');
 
   if (!email || !pw){ toast('Enter email and password', 'error'); return; }
-  if (!sb){ toast('⚠️ Database not connected — retry in a second', 'error'); return; }
+  if (!sb){ toast('⚠️ Database not connected — retry', 'error'); return; }
 
   btn.disabled = true;
   btn.textContent = '⏳ Signing in...';
@@ -515,7 +519,6 @@ async function doAdminLogin(){
 
   btn.disabled = false;
   btn.textContent = 'Sign In';
-
   console.log('[admin login]', { data, error });
 
   if (error){ toast('❌ ' + error.message, 'error'); return; }
@@ -535,7 +538,7 @@ async function doAdminLogin(){
    ============================================================ */
 async function loadAll(){
   if (!sb) return;
-  await Promise.all([loadOrders(), loadProducts()]);
+  await Promise.all([loadOrders(), loadProducts(), loadCategories()]);
   renderStats();
   renderTabs();
   renderTabContent();
@@ -546,11 +549,19 @@ async function loadOrders(){
   if (error){ console.error(error); toast('Failed to load orders: '+error.message, 'error'); return; }
   ORDERS = data || [];
 }
-
 async function loadProducts(){
   const { data, error } = await sb.from('products').select('*').order('created_at', { ascending:false });
   if (error){ console.error(error); toast('Failed to load products: '+error.message, 'error'); return; }
   PRODUCTS = data || [];
+}
+async function loadCategories(){
+  const { data, error } = await sb.from('categories').select('*').order('sort_order', { ascending:true }).order('name', { ascending:true });
+  if (error){
+    console.warn('[categories] load failed:', error.message);
+    CATEGORIES = [];  // graceful fallback if table not created yet
+    return;
+  }
+  CATEGORIES = data || [];
 }
 
 async function refreshAll(){
@@ -585,27 +596,27 @@ function renderStats(){
    ============================================================ */
 function renderTabs(){
   const tabs = [
-    { id:'orders', label:'📦 Orders' },
-    { id:'products', label:'🛍️ Products' }
+    { id:'orders',      label:'📦 Orders',    count: null },
+    { id:'products',    label:'🛍️ Products',  count: PRODUCTS.length },
+    { id:'categories',  label:'🏷️ Categories', count: CATEGORIES.length }
   ];
   $('tabs-row').innerHTML = tabs.map(t =>
-    `<button class="dtab ${currentTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}</button>`
+    `<button class="dtab ${currentTab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.label}${t.count!=null?`<span class="cnt">${t.count}</span>`:''}</button>`
   ).join('');
 }
-
 function switchTab(id){
   currentTab = id;
   renderTabs();
   renderTabContent();
 }
-
 function renderTabContent(){
   if (currentTab === 'orders') renderOrdersTab();
   if (currentTab === 'products') renderProductsTab();
+  if (currentTab === 'categories') renderCategoriesTab();
 }
 
 /* ============================================================
-   ORDERS TAB — customer artwork preview + save
+   ORDERS TAB
    ============================================================ */
 function renderOrdersTab(){
   const wrap = $('tab-content');
@@ -683,35 +694,23 @@ function renderOrdersTab(){
       </table>
     </div></div>`;
 }
-
-function setOrderFilter(s){
-  selectedStatusFilter = s;
-  renderOrdersTab();
-}
-
+function setOrderFilter(s){ selectedStatusFilter = s; renderOrdersTab(); }
 async function updateOrderStatus(ref, status){
   if (!sb) return;
   const { error } = await sb.from('orders').update({ status }).eq('ref', ref);
   if (error){ toast('Failed: '+error.message, 'error'); return; }
   toast(`✅ ${ref} → ${status}`, 'teal');
-  await loadOrders();
-  renderStats();
-  renderTabContent();
+  await loadOrders(); renderStats(); renderTabContent();
 }
 
 /* ============================================================
    LIGHTBOX
    ============================================================ */
-function openLightbox(src){
-  $('lightbox-img').src = src;
-  $('lightbox').classList.add('show');
-}
-function closeLightbox(){
-  $('lightbox').classList.remove('show');
-}
+function openLightbox(src){ $('lightbox-img').src = src; $('lightbox').classList.add('show'); }
+function closeLightbox(){ $('lightbox').classList.remove('show'); }
 
 /* ============================================================
-   PRODUCTS TAB — ADD / EDIT / DELETE + image upload
+   PRODUCTS TAB
    ============================================================ */
 function renderProductsTab(){
   const wrap = $('tab-content');
@@ -760,7 +759,6 @@ function openProductForm(id){
   $('pm-title').textContent = p ? 'Edit Product' : 'Add Product';
   $('pf-id').value       = p?.id || '';
   $('pf-name').value     = p?.name || '';
-  $('pf-cat').value      = p?.cat || '';
   $('pf-emoji').value    = p?.emoji || '📦';
   $('pf-price').value    = p?.price ?? '';
   $('pf-old').value      = p?.old_price ?? '';
@@ -773,7 +771,17 @@ function openProductForm(id){
   $('upload-status').textContent = '';
   $('upload-status').className = 'upload-status';
 
-  // Render preview if editing
+  // Populate category select from CATEGORIES
+  const sel = $('pf-cat');
+  sel.innerHTML = `<option value="">— Select a category —</option>` +
+    CATEGORIES.map(c => `<option value="${esc(c.name)}" ${p && p.cat === c.name ? 'selected' : ''}>${c.emoji || '📦'} ${esc(c.name)}</option>`).join('');
+
+  // If no categories exist yet, warn
+  if (!CATEGORIES.length){
+    sel.innerHTML = `<option value="">⚠️ No categories — add one in Categories tab</option>`;
+  }
+
+  // Preview
   const previewWrap = $('upload-preview-wrap');
   if (p?.image_url){
     previewWrap.innerHTML = `
@@ -781,13 +789,10 @@ function openProductForm(id){
         <img src="${p.image_url}" alt="">
         <button class="remove-img" onclick="clearProductImage()">✕</button>
       </div>`;
-  } else {
-    previewWrap.innerHTML = '';
-  }
+  } else previewWrap.innerHTML = '';
 
   $('product-modal').classList.add('active');
 }
-
 function closeProductModal(){
   $('product-modal').classList.remove('active');
   uploadedImageUrl = null;
@@ -797,83 +802,57 @@ function closeProductModal(){
    IMAGE UPLOAD
    ============================================================ */
 async function uploadProductImage(file){
-  if (!file) return;
-  if (!sb){ toast('Not connected', 'error'); return; }
-
-  // Validate
-  if (!file.type.startsWith('image/')){
-    toast('Please select an image file', 'error'); return;
-  }
-  if (file.size > 5 * 1024 * 1024){
-    toast('Image too large — max 5 MB', 'error'); return;
-  }
+  if (!file || !sb) return;
+  if (!file.type.startsWith('image/')){ toast('Please select an image', 'error'); return; }
+  if (file.size > 5 * 1024 * 1024){ toast('Image too large (max 5 MB)', 'error'); return; }
 
   const statusEl = $('upload-status');
   statusEl.textContent = '⏳ Uploading…';
   statusEl.className = 'upload-status';
 
-  // Build a unique file path
   const ext = file.name.split('.').pop().toLowerCase() || 'jpg';
   const filename = `products/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
 
-  const { error: uploadErr } = await sb.storage
-    .from(STORAGE_BUCKET)
-    .upload(filename, file, { upsert: false, contentType: file.type });
-
-  if (uploadErr){
-    console.error(uploadErr);
-    statusEl.textContent = '❌ Upload failed: ' + uploadErr.message;
+  const { error: upErr } = await sb.storage.from(STORAGE_BUCKET).upload(filename, file, { upsert:false, contentType: file.type });
+  if (upErr){
+    console.error(upErr);
+    statusEl.textContent = '❌ ' + upErr.message;
     statusEl.className = 'upload-status bad';
-    toast('Upload failed: ' + uploadErr.message, 'error');
+    toast('Upload failed: ' + upErr.message, 'error');
     return;
   }
 
-  // Get public URL
   const { data: urlData } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(filename);
   uploadedImageUrl = urlData.publicUrl;
 
-  // Show preview
   $('upload-preview-wrap').innerHTML = `
     <div class="upload-preview">
       <img src="${uploadedImageUrl}" alt="">
       <button class="remove-img" onclick="clearProductImage()">✕</button>
     </div>`;
-
   statusEl.textContent = '✅ Uploaded';
   statusEl.className = 'upload-status good';
   toast('✅ Image uploaded', 'teal');
 }
-
 function clearProductImage(){
   uploadedImageUrl = null;
   $('upload-preview-wrap').innerHTML = '';
   $('pf-image-file').value = '';
   $('pf-image').value = '';
-  const statusEl = $('upload-status');
-  statusEl.textContent = '';
-  statusEl.className = 'upload-status';
+  const s = $('upload-status'); s.textContent = ''; s.className = 'upload-status';
 }
 
-// Drag & drop support
 (function setupDragDrop(){
   const zone = $('upload-zone');
   const input = $('pf-image-file');
   if (!zone || !input) return;
-
   input.addEventListener('change', e => {
-    const file = e.target.files[0];
-    if (file) uploadProductImage(file);
+    const f = e.target.files[0]; if (f) uploadProductImage(f);
   });
-
-  ['dragover','dragenter'].forEach(ev =>
-    zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('dragover'); })
-  );
-  ['dragleave','drop'].forEach(ev =>
-    zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('dragover'); })
-  );
+  ['dragover','dragenter'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('dragover'); }));
+  ['dragleave','drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('dragover'); }));
   zone.addEventListener('drop', e => {
-    const file = e.dataTransfer.files[0];
-    if (file) uploadProductImage(file);
+    const f = e.dataTransfer.files[0]; if (f) uploadProductImage(f);
   });
 })();
 
@@ -882,15 +861,11 @@ function clearProductImage(){
    ============================================================ */
 async function saveProduct(){
   if (!sb) return;
-
   const id = $('pf-id').value;
-
-  // Prefer uploaded image, else URL field
   const imageUrl = uploadedImageUrl || $('pf-image').value.trim() || null;
-
   const payload = {
     name:        $('pf-name').value.trim(),
-    cat:         $('pf-cat').value.trim(),
+    cat:         $('pf-cat').value,        // ← now from CATEGORIES dropdown
     emoji:       $('pf-emoji').value.trim() || '📦',
     price:       Number($('pf-price').value) || 0,
     old_price:   $('pf-old').value ? Number($('pf-old').value) : null,
@@ -900,57 +875,166 @@ async function saveProduct(){
     description: $('pf-desc').value.trim() || null,
     active:      $('pf-active').checked
   };
-
-  if (!payload.name){ toast('Product name is required', 'error'); return; }
-  if (!payload.cat){ toast('Category is required', 'error'); return; }
-  if (payload.price <= 0){ toast('Price must be greater than 0', 'error'); return; }
+  if (!payload.name){ toast('Product name required', 'error'); return; }
+  if (!payload.cat){ toast('Please select a category', 'error'); return; }
+  if (payload.price <= 0){ toast('Price must be > 0', 'error'); return; }
 
   const btn = $('pf-save');
-  btn.disabled = true;
-  btn.textContent = '⏳ Saving...';
+  btn.disabled = true; btn.textContent = '⏳ Saving...';
 
   let error;
-  if (id){
-    ({ error } = await sb.from('products').update(payload).eq('id', id));
-  } else {
-    ({ error } = await sb.from('products').insert(payload));
-  }
+  if (id) ({ error } = await sb.from('products').update(payload).eq('id', id));
+  else    ({ error } = await sb.from('products').insert(payload));
 
-  btn.disabled = false;
-  btn.textContent = 'Save Product';
+  btn.disabled = false; btn.textContent = 'Save Product';
 
-  if (error){
-    console.error(error);
-    toast('❌ ' + error.message, 'error');
-    return;
-  }
-
+  if (error){ console.error(error); toast('❌ ' + error.message, 'error'); return; }
   toast(id ? '✅ Product updated' : '✅ Product added', 'teal');
   closeProductModal();
   await loadProducts();
   renderTabContent();
 }
 
-/* ============================================================
-   DELETE / TOGGLE
-   ============================================================ */
 async function deleteProduct(id, name){
   if (!confirm(`Delete "${name}"?\n\nThis cannot be undone.`)) return;
   if (!sb) return;
-
   const { error } = await sb.from('products').delete().eq('id', id);
   if (error){ toast('❌ ' + error.message, 'error'); return; }
   toast('🗑 Product deleted', 'pink');
-  await loadProducts();
-  renderTabContent();
+  await loadProducts(); renderTabContent();
 }
-
 async function toggleProductActive(id, active){
   if (!sb) return;
   const { error } = await sb.from('products').update({ active }).eq('id', id);
   if (error){ toast('Failed: '+error.message, 'error'); return; }
-  toast(active?'✅ Product visible':'🚫 Product hidden', 'teal');
-  await loadProducts();
+  toast(active?'✅ Visible':'🚫 Hidden', 'teal');
+  await loadProducts(); renderTabContent();
+}
+
+/* ============================================================
+   CATEGORIES TAB
+   ============================================================ */
+function renderCategoriesTab(){
+  const wrap = $('tab-content');
+  wrap.innerHTML = `
+    <div class="pdash-toolbar">
+      <h3>🏷️ Categories (${CATEGORIES.length})</h3>
+      <button class="btn-mini pink" onclick="openCategoryForm()" style="padding:10px 20px;font-size:.82rem">+ Add Category</button>
+    </div>
+    ${!CATEGORIES.length ? `
+      <div class="table-wrap"><div class="empty-state">
+        <span class="big">🏷️</span><strong>No categories yet</strong>
+        <p style="font-size:.82rem;margin-top:6px">Create your first category to start adding products.</p>
+      </div></div>` :
+      `<div class="cat-grid">
+        ${CATEGORIES.map((c, i) => {
+          const count = PRODUCTS.filter(p => p.cat === c.name).length;
+          return `<div class="cat-card">
+            <div class="cat-emoji">${c.emoji || '📦'}</div>
+            <div class="cat-main">
+              <div class="cat-name">${esc(c.name)}</div>
+              <div class="cat-meta">${count} product${count===1?'':'s'} · order ${c.sort_order ?? 0}</div>
+            </div>
+            <div class="cat-actions">
+              <button class="mv" onclick="moveCategory('${esc(c.id)}', -1)" ${i===0?'disabled':''} title="Move up">↑</button>
+              <button class="mv" onclick="moveCategory('${esc(c.id)}', 1)" ${i===CATEGORIES.length-1?'disabled':''} title="Move down">↓</button>
+              <button class="edit" onclick="openCategoryForm('${esc(c.id)}')">✏️ Edit</button>
+              <button class="del" onclick="deleteCategory('${esc(c.id)}', '${esc(c.name).replace(/'/g,"\\'")}', ${count})">🗑</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`}
+  `;
+}
+
+function openCategoryForm(id){
+  const c = id ? CATEGORIES.find(x => x.id === id) : null;
+  $('cm-title').textContent = c ? 'Edit Category' : 'Add Category';
+  $('cf-id').value    = c?.id || '';
+  $('cf-name').value  = c?.name || '';
+  $('cf-emoji').value = c?.emoji || '';
+  $('cf-order').value = c?.sort_order ?? (CATEGORIES.length + 1);
+  $('category-modal').classList.add('active');
+  setTimeout(() => $('cf-name').focus(), 100);
+}
+function closeCategoryModal(){ $('category-modal').classList.remove('active'); }
+
+async function saveCategory(){
+  if (!sb) return;
+  const id   = $('cf-id').value;
+  const name = $('cf-name').value.trim();
+  const emoji = $('cf-emoji').value.trim() || '📦';
+  const sort_order = Number($('cf-order').value) || 0;
+
+  if (!name){ toast('Category name required', 'error'); return; }
+
+  const payload = { name, emoji, sort_order };
+  const btn = $('cf-save');
+  btn.disabled = true; btn.textContent = '⏳ Saving...';
+
+  let error;
+  if (id) ({ error } = await sb.from('categories').update(payload).eq('id', id));
+  else    ({ error } = await sb.from('categories').insert(payload));
+
+  btn.disabled = false; btn.textContent = 'Save Category';
+
+  if (error){
+    if (error.message.includes('duplicate')){
+      toast('❌ A category with that name already exists', 'error');
+    } else {
+      toast('❌ ' + error.message, 'error');
+    }
+    return;
+  }
+  toast(id ? '✅ Category updated' : '✅ Category added', 'teal');
+  closeCategoryModal();
+  await loadCategories();
+  renderTabs(); renderTabContent();
+}
+
+async function deleteCategory(id, name, productCount){
+  if (productCount > 0){
+    toast(`❌ "${name}" has ${productCount} product${productCount===1?'':'s'}. Move or delete them first.`, 'error');
+    return;
+  }
+  if (!confirm(`Delete category "${name}"?\n\nThis cannot be undone.`)) return;
+  if (!sb) return;
+
+  const { error } = await sb.from('categories').delete().eq('id', id);
+  if (error){ toast('❌ ' + error.message, 'error'); return; }
+  toast('🗑 Category deleted', 'pink');
+  await loadCategories();
+  renderTabs(); renderTabContent();
+}
+
+async function moveCategory(id, direction){
+  if (!sb) return;
+  // Recompute by swapping sort_order with the neighbour
+  const idx = CATEGORIES.findIndex(c => c.id === id);
+  if (idx < 0) return;
+  const otherIdx = idx + direction;
+  if (otherIdx < 0 || otherIdx >= CATEGORIES.length) return;
+
+  // Ensure both have numeric sort_order
+  const a = CATEGORIES[idx];
+  const b = CATEGORIES[otherIdx];
+  const aOrder = a.sort_order ?? (idx + 1);
+  const bOrder = b.sort_order ?? (otherIdx + 1);
+
+  // If equal, force an offset before swap
+  const newA = (aOrder === bOrder) ? bOrder + direction : bOrder;
+  const newB = (aOrder === bOrder) ? aOrder - direction : aOrder;
+
+  const [r1, r2] = await Promise.all([
+    sb.from('categories').update({ sort_order: newA }).eq('id', a.id),
+    sb.from('categories').update({ sort_order: newB }).eq('id', b.id)
+  ]);
+
+  if (r1.error || r2.error){
+    toast('❌ Could not reorder', 'error');
+    return;
+  }
+  await loadCategories();
   renderTabContent();
 }
 
@@ -971,12 +1055,9 @@ async function toggleProductActive(id, active){
 
   try {
     sb.channel('admin-live')
-      .on('postgres_changes', { event:'*', schema:'public', table:'orders' }, async () => {
-        await loadOrders(); renderStats(); renderTabContent();
-      })
-      .on('postgres_changes', { event:'*', schema:'public', table:'products' }, async () => {
-        await loadProducts(); renderTabContent();
-      })
+      .on('postgres_changes', { event:'*', schema:'public', table:'orders' },     async () => { await loadOrders();  renderStats(); renderTabContent(); })
+      .on('postgres_changes', { event:'*', schema:'public', table:'products' },   async () => { await loadProducts(); renderTabs(); renderTabContent(); })
+      .on('postgres_changes', { event:'*', schema:'public', table:'categories' }, async () => { await loadCategories(); renderTabs(); renderTabContent(); })
       .subscribe((status) => {
         const badge = $('conn-badge');
         if (!badge) return;
@@ -1002,6 +1083,11 @@ window.deleteProduct       = deleteProduct;
 window.openLightbox        = openLightbox;
 window.closeLightbox       = closeLightbox;
 window.clearProductImage   = clearProductImage;
+window.openCategoryForm    = openCategoryForm;
+window.closeCategoryModal  = closeCategoryModal;
+window.saveCategory        = saveCategory;
+window.deleteCategory      = deleteCategory;
+window.moveCategory        = moveCategory;
 </script>
 </body>
 </html>
