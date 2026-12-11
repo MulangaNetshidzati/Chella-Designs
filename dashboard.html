@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title> Dashboard | Chella Designs</title>
+<title>Dashboard | Chella Designs</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <style>
@@ -231,12 +231,12 @@ table.dash tbody tr:hover{background:#fffafc}
   <div class="login-card">
     <div class="login-logo">🛡️</div>
     <h2>Admin Login</h2>
-    <p class="login-sub">Sign in with your Chella Designs account.</p>
+    <p class="login-sub">Sign in with your admin credentials.</p>
     <div class="login-field"><label>Email</label><input id="login-email" type="email" placeholder="you@example.com" autocomplete="username"></div>
     <div class="login-field"><label>Password</label><input id="login-password" type="password" placeholder="Password" autocomplete="current-password"></div>
     <label class="remember-row"><input type="checkbox" id="login-remember" checked> Keep me signed in</label>
     <button class="login-btn" id="login-btn" onclick="doAdminLogin()">Sign In</button>
-    <div class="login-foot">🔒 Uses the same account as the shop. Authorised staff only.</div>
+    <div class="login-foot">🔒 Authorised staff only.</div>
   </div>
 </div>
 
@@ -336,7 +336,6 @@ const ADMIN_TIMEOUT_MS  = 8 * 60 * 60 * 1000; // 8 hours
 
 function adminSession(){
   try{
-    // Try local first, then session (for "don't remember me")
     let raw = localStorage.getItem(ADMIN_SESSION_KEY);
     if (!raw) raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
     const s = raw ? JSON.parse(raw) : null;
@@ -372,40 +371,82 @@ function logoutAdmin(){
 }
 
 /* ============================================================
-   ADMIN LOGIN — uses the SAME login_user RPC as the shop
+   ADMIN LOGIN — calls admin_login (admin_auth table)
    ============================================================ */
 async function doAdminLogin(){
-  const email = $('login-email').value.trim().toLowerCase();
-  const pw = $('login-password').value;
+  const email    = $('login-email').value.trim().toLowerCase();
+  const pw       = $('login-password').value;
   const remember = $('login-remember')?.checked !== false;
+  const btn      = $('login-btn');
 
-  if (!email || !pw){ toast('Enter email and password', 'error'); return; }
-  if (!sb){ toast('Connecting… try again', 'error'); return; }
-
-  $('login-btn').disabled = true;
-  $('login-btn').textContent = '⏳ Signing in...';
-
-  // ✅ Use the SAME RPC your index.html uses — this one already exists in Supabase
-  const { data, error } = await sb.rpc('login_user', {
-    p_email: email,
-    p_password: pw
-  });
-
-  $('login-btn').disabled = false;
-  $('login-btn').textContent = 'Sign In';
-
-  if (error || !data?.ok){
-    toast('❌ ' + (error?.message || data?.error || 'Invalid email or password'), 'error');
+  if (!email || !pw){
+    toast('Enter email and password', 'error');
+    return;
+  }
+  if (!sb){
+    toast('⚠️ Database not connected yet — wait a second and retry', 'error');
+    console.error('[admin login] sb client is null — Supabase not initialised');
     return;
   }
 
-  startAdminSession(data.user, remember);
+  btn.disabled = true;
+  btn.textContent = '⏳ Signing in...';
+
+  let data = null, error = null;
+  try {
+    const res = await sb.rpc('admin_login', {
+      p_email: email,
+      p_password: pw
+    });
+    data  = res.data;
+    error = res.error;
+  } catch (e) {
+    console.error('[admin login] fetch threw:', e);
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
+    toast('❌ Network error — check your connection', 'error');
+    return;
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Sign In';
+
+  console.log('[admin login] raw response →', { data, error });
+
+  if (error){
+    console.error('[admin login] RPC error:', error.message, error);
+    toast('❌ ' + error.message, 'error');
+    return;
+  }
+  if (!data || !data.ok){
+    const msg = data?.error || 'Invalid email or password';
+    console.warn('[admin login] rejected:', msg);
+    toast('❌ ' + msg, 'error');
+    return;
+  }
+
+  // admin_login returns { ok, token, email } — build a user object from it
+  const adminUser = {
+    email:     data.email,
+    token:     data.token,
+    full_name: data.email
+  };
+
+  startAdminSession(adminUser, remember);
+  console.log('[admin login] session stored:', adminUser);
 
   $('login-screen').classList.remove('show');
   $('app-header').style.display = '';
   $('app-main').classList.add('show');
-  toast('👋 Welcome, ' + (data.user?.full_name || 'admin'), 'teal');
-  await loadAll();
+  toast('👋 Welcome, ' + data.email, 'teal');
+
+  try {
+    await loadAll();
+    console.log('[admin login] dashboard loaded — orders:', ORDERS.length, 'products:', PRODUCTS.length);
+  } catch (e) {
+    console.error('[admin login] loadAll failed:', e);
+    toast('⚠️ Signed in but data failed to load — check console', 'error');
+  }
 }
 
 /* ============================================================
